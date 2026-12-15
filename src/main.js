@@ -226,6 +226,15 @@ setTimeout(() => {
 }, 3400);
 
 let titleAngle = 0;
+let probeVec = null;
+const PROBE = DEBUG.has('probe');
+const SCENARIO = DEBUG.get('scenario');
+if (SCENARIO === 'title') setTimeout(() => game.quitToTitle(), 1400);
+if (SCENARIO === 'paused') setTimeout(() => game.pause(), 1400);
+if (SCENARIO === 'bust') setTimeout(() => { game.haul = 2450; game.banked = 1800; game.heat = 3; game.player.speed = 0; game._triggerBust(); }, 1500);
+if (SCENARIO === 'pier') setTimeout(() => { game.teleport = null; game.player.pos.set(306, 0, 32); game.player.heading = Math.PI; game.player.speed = 10; cameraRig.snap(game.player); }, 1200);
+if (SCENARIO === 'chase') setTimeout(() => { game.heat = 3; game.traffic?.spawnCop(game.player, game); game.traffic?.spawnCop(game.player, game); }, 1600);
+
 let last = performance.now();
 let frame = 0;
 let fps = 60;
@@ -284,6 +293,16 @@ function animate(now) {
   input.endFrame();
   renderer.render(scene, camera);
   if (window.__PELICAN__) window.__PELICAN__.frame = frame;
+  if (PROBE) {
+    if (!probeVec) probeVec = new THREE.Vector3();
+    const p = game.player;
+    if (p) {
+      probeVec.set(p.pos.x, 1.35, p.pos.z).project(camera);
+      const sx = Math.round((probeVec.x * 0.5 + 0.5) * window.innerWidth);
+      const sy = Math.round((-probeVec.y * 0.5 + 0.5) * window.innerHeight);
+      document.title = `PV|px=${sx},${sy}|ndc=${probeVec.x.toFixed(2)},${probeVec.y.toFixed(2)}|spd=${Math.round(Math.abs(p.speed) * 3.6)}|calls=${renderer.info.render.calls}|tris=${renderer.info.render.triangles}|dpr=${renderer.getPixelRatio()}|lost=${renderer.getContext().isContextLost()}`;
+    }
+  }
 }
 
 renderer.setAnimationLoop(animate);
