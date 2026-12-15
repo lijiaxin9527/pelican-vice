@@ -78,3 +78,14 @@ node tools/smoke.mjs http://127.0.0.1:5173
 
 It checks frame growth, a ride, a steal, a bank, pause, bust, restart and title, and saves
 desktop/mobile screenshots to `shots/`.
+
+## Cast & coast
+
+- **Marlon “The Beak” Vega** — retired stunt pelican in a teal bomber jacket. Your guy.
+- **Big Gus Gular**, **Pouchette LaPouch**, **Skeevy Steve**, **Mimi LaPouf**, **Sunny Delight** and the tourists — the rides you are about to improve.
+- **The Santa Pelicano Bike Patrol** — Officer Cletus, Deputy Dina, Sarge Beaksley and Cadet Plume.
+- **Coral Coast / Santa Pelicano** — boulevard, boardwalk, beach, Pier 9, the Ferris wheel, the Pelican Motel and **The Perch**.
+- **KPEL 88.8 “The Beak”** — an original code-synthesised sunset-funk station with cruise, chase and title cues.
+
+No external art, audio, fonts or network requests. Built to run from a static folder (GitHub Pages),
+on a 13" screen or a phone, with keyboard + mouse or touch.

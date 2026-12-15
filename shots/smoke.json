@@ -1,18 +1,18 @@
 {
   "desktop": {
-    "frame": 116,
+    "frame": 112,
     "screen": "playing",
     "playerBike": "bomber",
-    "speed": 3.287593565727368,
+    "speed": 15.302700361104394,
     "pos": [
-      -1.9953553855245938,
+      13.062360767339925,
       0,
       3.6
     ],
-    "victims": 7,
+    "victims": 8,
     "cops": 0,
-    "drawCalls": 372,
-    "triangles": 315838,
+    "drawCalls": 384,
+    "triangles": 318588,
     "haul": 0,
     "heat": 0,
     "stable": [
@@ -23,18 +23,18 @@
   },
   "ride": {
     "before": {
-      "x": -1.9953553855245938,
-      "sp": 3.287593565727368
+      "x": 13.062360767339925,
+      "sp": 15.302700361104394
     },
     "after": {
-      "x": 11.79173296591869,
-      "sp": 10.936137361308528
+      "x": 40.79106114039022,
+      "sp": 15.174826558216393
     },
-    "moved": 13.787088351443284
+    "moved": 27.728700373050295
   },
   "steer": {
-    "headingA": 2.75489137862301,
-    "headingD": 1.2362472038944858
+    "headingA": 2.611373521597751,
+    "headingD": 1.238102284860044
   },
   "theft": {
     "haul": 0,
@@ -52,7 +52,7 @@
   "pause": {
     "paused": true,
     "overlay": false,
-    "text": "PELICAN\nVICE\nPELICAN\nVICE\n6'2\"\n5'8\"\n5'2\"\n4'8\"\n4'2\"\n3'8\"\nBEAK VEGA\n0867\nHAUL\n×1\n$0\nBANKED\n$0\n0\n/\n12\n0\nNEXT\nSteal a ride\n14 M\nPERCH 97 M\nHEAT\nCOOL\nBEST\n$0\nRIDING\nBoardwalk Bomber\n21\nKPH\nBOOST\n100%\n0\n/\n12\n0:05\nE\nGRAB — Tiki Tank\nSarge Beaksley · $760 · 2.6m\nTHE PERCH\nNOTHING TO BANK\nGo take something t"
+    "text": "PELICAN\nVICE\nPELICAN\nVICE\n6'2\"\n5'8\"\n5'2\"\n4'8\"\n4'2\"\n3'8\"\nBEAK VEGA\n0867\nHAUL\n×1\n$0\nBANKED\n$0\n0\n/\n12\n0\nNEXT\nSteal a ride\n14 M\nPERCH 97 M\nHEAT\nCOOL\nBEST\n$0\nRIDING\nBoardwalk Bomber\n20\nKPH\nBOOST\n100%\n0\n/\n12\n0:05\nE\nBANK THE HAUL\n$150 → The Perch\nTHE PERCH\nNOTHING TO BANK\nGo take something that isn’t yours"
   },
   "bust": {
     "screen": "busted",
@@ -63,7 +63,7 @@
     "screen": "playing",
     "haul": 0,
     "bike": "bomber",
-    "speed": 5.1211199850285
+    "speed": 13.024048591632623
   },
   "title": {
     "screen": "title",
@@ -71,30 +71,30 @@
   },
   "mobile": {
     "frame": 163,
-    "drawCalls": 419,
+    "drawCalls": 338,
     "canvas": [
       585,
       1266
     ],
     "touchVisible": true,
-    "text": "PELICAN\nVICE\nPELICAN\nVICE\n6'2\"\n5'8\"\n5'2\"\n4'8\"\n4'2\"\n3'8\"\nBEAK VEGA\n0867\nHAUL\n×1\n$0\nBANKED\n$0\n0\n/\n12\n0\nNEXT\nSteal a ride\n39 M\nPERCH 74 M\nHEAT\nCOOL\nBEST\n$0\nRIDING\nBoardwalk Bomber\n8\nKPH\nBOOST\n100%\n0\n/\n12\n0:02\nE\nBANK THE HAUL\nHOW TO RIDE\nFIRST VICTIM AHEAD\nPedal w"
+    "text": "PELICAN\nVICE\nPELICAN\nVICE\n6'2\"\n5'8\"\n5'2\"\n4'8\"\n4'2\"\n3'8\"\nBEAK VEGA\n0867\nHAUL\n×1\n$0\nBANKED\n$0\n0\n/\n12\n0\nNEXT\nSteal a ride\n7 M\nPERCH 98 M\nHEAT\nCOOL\nBEST\n$0\nRIDING\nBoardwalk Bomber\n54\nKPH\nBOOST\n100%\nE\nBANK THE HAUL\nHOW TO RIDE\nFIRST VICTIM AHEAD\nPedal with W / ↑. P"
   },
   "errors": [],
   "logTail": [
     "debug: [vite] connecting...",
     "debug: [vite] connected.",
     "info: %cPELICAN VICE%c — ride safe-ish font-weight:bold;color:#FF4F9A color:#2ED8C8",
-    "warning: [.WebGL-0x4c00fb0c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x1c001c6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
     "warning: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost",
     "log: THREE.WebGLRenderer: Context Lost.",
     "log: THREE.WebGLRenderer: Context Restored.",
-    "warning: [.WebGL-0x4c001d5200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x1c001c1200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
     "warning: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost",
     "log: THREE.WebGLRenderer: Context Lost.",
     "debug: [vite] connecting...",
     "debug: [vite] connected.",
     "info: %cPELICAN VICE%c — ride safe-ish font-weight:bold;color:#FF4F9A color:#2ED8C8",
-    "warning: [.WebGL-0x4c001ea200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x1c001cfa00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
     "warning: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost",
     "log: THREE.WebGLRenderer: Context Lost."
   ]

@@ -112,6 +112,7 @@ export class Game {
     this.lastQuip = '';
     this.radioTimer = 22;
     this.copBarkTimer = 5;
+    this.muted = false;
     this.radioIndex = 0;
     this.copDownCount = 0;
     this.cameraPunch = 0;
@@ -334,6 +335,11 @@ export class Game {
     if (this.input.consume('camera')) {
       const name = this.cameraRig.cycle();
       this.toast({ eyebrow: 'CAMERA', title: name.toUpperCase(), tone: 'info', ms: 1200 });
+    }
+    if (this.input.consume('mute')) {
+      this.muted = !this.muted;
+      this.audio?.setMuted?.(this.muted);
+      this.toast({ eyebrow: 'AUDIO', title: this.muted ? 'MUTED' : 'SOUND ON', tone: 'info', ms: 1200 });
     }
     if (this.input.consume('bell')) {
       this.audio?.play('bell');

@@ -123,7 +123,8 @@ export class ChaseCamera {
 
     // speed FOV + theft punch
     this.punch = Math.max(0, this.punch - dt * 10);
-    const targetFov = m.fov + speedNorm * 8.5 + (player.boosting ? 6 : 0) - this.punch;
+    const portrait = this.camera.aspect < 0.82 ? (0.82 - this.camera.aspect) * 38 : 0;
+    const targetFov = m.fov + portrait + speedNorm * 8.5 + (player.boosting ? 6 : 0) - this.punch;
     this.fov += (targetFov - this.fov) * Math.min(1, dt * 4.5);
     if (Math.abs(this.camera.fov - this.fov) > 0.01) {
       this.camera.fov = this.fov;

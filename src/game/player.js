@@ -167,12 +167,24 @@ export class Player {
     this.lean += (leanTarget - this.lean) * Math.min(1, dt * 7);
 
     this._collide(dt, false);
+    this._ground(dt);
     this._effects(dt, speedNorm, brake);
 
     if (this.bumpCooldown <= 0) {
       this.lastSafe.copy(this.pos);
       this.lastSafeHeading = this.heading;
     }
+  }
+
+  _ground(dt) {
+    // Curbs, boardwalk and the pier deck are a few centimetres above the sand.
+    const x = this.pos.x, z = this.pos.z;
+    let y = 0;
+    if (Math.abs(x - 310) < 4.6 && z >= 18) y = 0.19;
+    else if (z > 13 && z < 18) y = 0.13;
+    else if ((z >= 9 && z <= 13) || (z >= -13 && z <= -9)) y = 0.12;
+    this.pos.y += (y - this.pos.y) * Math.min(1, dt * 12);
+    if (Math.abs(this.pos.y - y) < 0.002) this.pos.y = y;
   }
 
   _effects(dt, speedNorm, brake) {

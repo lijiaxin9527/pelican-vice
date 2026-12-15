@@ -246,7 +246,8 @@ function updateTitleCamera(dt) {
   const r = 21;
   camera.position.set(s.x + Math.cos(titleAngle) * r, 8.2 + Math.sin(titleAngle * 0.7) * 1.2, s.z + Math.sin(titleAngle) * r);
   camera.lookAt(s.x + 6, 2.6, s.z - 1);
-  camera.fov += (52 - camera.fov) * Math.min(1, dt * 2);
+  const portrait = camera.aspect < 0.82 ? (0.82 - camera.aspect) * 30 : 0;
+  camera.fov += (52 + portrait - camera.fov) * Math.min(1, dt * 2);
   camera.updateProjectionMatrix();
   camera.up.set(0, 1, 0);
 }
