@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#14233d" />
+    <meta name="color-scheme" content="light" />
+    <title>PELICAN VICE — Santa Pelicano 1986</title>
+    <meta
+      name="description"
+      content="Steal bikes, kick pelicans and bank the haul on the sun-bleached boulevards of Santa Pelicano. A cartoon 3D crime ride."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      /* Critical boot / shell styles: the very first paint must never flash a raw canvas. */
+      :root {
+        --boot-navy: #14233d;
+        --boot-cream: #fff3dc;
+        --boot-coral: #ff6b5a;
+        --boot-aqua: #2ed8c8;
+        --boot-flamingo: #ff4f9a;
+        --boot-sun: #ffcb6b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--boot-navy);
+        overflow: hidden;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+        color: var(--boot-cream);
+      }
+      #game {
+        position: fixed;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--boot-aqua);
+        touch-action: none;
+      }
+      #ui-root {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 2;
+      }
+      /* ---- boot poster ---- */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: grid;
+        place-items: center;
+        padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+          max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+        background: var(--boot-navy);
+        overflow: hidden;
+        pointer-events: auto;
+        opacity: 1;
+        transition: opacity 0.55s ease, visibility 0.55s;
+      }
+      #boot.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      #boot .boot__rays {
+        position: absolute;
+        width: 170vmax;
+        height: 170vmax;
+        left: 50%;
+        top: 50%;
+        translate: -50% -50%;
+        background: repeating-conic-gradient(
+          from 0deg,
+          rgba(255, 203, 107, 0.16) 0deg 7deg,
+          transparent 7deg 15deg
+        );
+        -webkit-mask-image: radial-gradient(closest-side, #000 12%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+        mask-image: radial-gradient(closest-side, #000 12%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+        pointer-events: none;
+      }
+      #boot .boot__dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 243, 220, 0.22) 1.2px, transparent 1.4px);
+        background-size: 9px 9px;
+        pointer-events: none;
+      }
+      #boot .boot__inner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 3vw, 34px);
+        max-width: 820px;
+        padding: clamp(18px, 4vw, 42px) clamp(20px, 5vw, 58px);
+        background: var(--boot-cream);
+        color: var(--boot-navy);
+        border: 4px solid var(--boot-navy);
+        box-shadow: 12px 12px 0 var(--boot-coral);
+        rotate: -0.8deg;
+      }
+      #boot .boot__mark {
+        flex: 0 0 auto;
+        width: clamp(74px, 13vw, 128px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        background: var(--boot-aqua);
+        border: 4px solid var(--boot-navy);
+        border-radius: 50%;
+        box-shadow: 5px 5px 0 var(--boot-navy);
+        rotate: -6deg;
+        color: var(--boot-navy);
+      }
+      #boot .boot__mark svg {
+        width: 86%;
+        height: 86%;
+        display: block;
+      }
+      #boot .boot__text {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+      #boot .boot__kicker {
+        font: 600 clamp(9px, 1.2vw, 12px) / 1.1 "Space Grotesk", Arial, sans-serif;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--boot-coral);
+      }
+      #boot .boot__logo {
+        font: 400 clamp(26px, 6vw, 62px) / 0.9 Impact, "Arial Black", "Helvetica Neue", sans-serif;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: var(--boot-flamingo);
+        text-shadow: 3px 3px 0 var(--boot-navy);
+      }
+      #boot .boot__logo em {
+        font-style: normal;
+        color: var(--boot-aqua);
+      }
+      #boot .boot__status {
+        font: 700 clamp(10px, 1.4vw, 14px) / 1.2 "Space Grotesk", Arial, sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        margin-top: 6px;
+      }
+      #boot .boot__bar {
+        display: block;
+        height: 12px;
+        border: 3px solid var(--boot-navy);
+        background: #f6e3bd;
+        overflow: hidden;
+      }
+      #boot .boot__bar i {
+        display: block;
+        height: 100%;
+        width: 42%;
+        background: repeating-linear-gradient(
+          -45deg,
+          var(--boot-coral) 0 8px,
+          var(--boot-sun) 8px 16px
+        );
+        animation: boot-slide 1.15s linear infinite;
+      }
+      #boot .boot__fine {
+        font: 500 clamp(9px, 1.1vw, 11px) / 1.3 "Space Grotesk", Arial, sans-serif;
+        letter-spacing: 0.08em;
+        color: #5a6a86;
+      }
+      @keyframes boot-slide {
+        from {
+          translate: -45% 0;
+        }
+        to {
+          translate: 245% 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot__bar i {
+          animation-duration: 4s;
+        }
+      }
+      @media (max-width: 560px) {
+        #boot .boot__inner {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+          box-shadow: 8px 8px 0 var(--boot-coral);
+        }
+        #boot .boot__mark {
+          width: 64px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game" aria-hidden="true"></canvas>
+    <div id="ui-root">
+      <div class="boot" id="boot" role="status" aria-live="polite">
+        <div class="boot__rays" aria-hidden="true"></div>
+        <div class="boot__dots" aria-hidden="true"></div>
+        <div class="boot__inner">
+          <div class="boot__mark" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="30" cy="86" r="19" />
+              <circle cx="92" cy="86" r="19" />
+              <path d="M30 86 54 54h26L92 86M54 54 44 86" />
+              <path d="M54 54 48 38h15" />
+              <path d="M88 50c10-2 15 3 17 8-6 3-13 2-17-1" fill="#FFCB6B" />
+              <circle cx="102" cy="55" r="2.2" fill="#14233D" stroke="none" />
+              <path d="M63 38c8-10 22-7 25 5-6 6-18 5-25 0Z" fill="#FFF3DC" />
+            </svg>
+          </div>
+          <div class="boot__text">
+            <span class="boot__kicker">Santa Pelicano · Florida · 1986</span>
+            <span class="boot__logo">PELICAN <em>VICE</em></span>
+            <span class="boot__status">Loading the coast</span>
+            <span class="boot__bar"><i></i></span>
+            <span class="boot__fine">Bikes are borrowed. Beaches are forever.</span>
+          </div>
+        </div>
+      </div>
+      <noscript>
+        <div
+          style="position: fixed; inset: 0; display: grid; place-items: center; background: #14233d; color: #fff3dc; font: 700 16px/1.4 system-ui, sans-serif; padding: 24px; text-align: center"
+        >
+          PELICAN VICE needs JavaScript. The pelicans have unionised.
+        </div>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

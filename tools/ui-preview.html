@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PELICAN VICE — UI preview harness</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #14233d;
+      }
+      #game {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #ui-root {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="ui-root">
+      <div class="boot" id="boot" style="position:fixed;inset:0;background:#14233d;color:#fff3dc;display:grid;place-items:center;font:700 18px system-ui,sans-serif;z-index:999">PELICAN VICE · preview boot</div>
+    </div>
+    <script type="module">
+      import { createUI } from '../src/ui/ui.js';
+      import '../src/ui/ui.css';
+
+      // ------------------------------------------------------------- mock scene
+      // Rough stand-in for the gameplay view: busy, bright, sky/sea/road bands.
+      // Used only to judge HUD legibility + control contrast.
+      function paintScene() {
+        const canvas = document.getElementById('game');
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const w = (canvas.width = Math.round(canvas.clientWidth * dpr));
+        const h = (canvas.height = Math.round(canvas.clientHeight * dpr));
+        const g = canvas.getContext('2d');
+        g.scale(dpr, dpr);
+        const W = w / dpr;
+        const H = h / dpr;
+        const horizon = H * 0.42;
+
+        const sky = g.createLinearGradient(0, 0, 0, horizon);
+        sky.addColorStop(0, '#7FE3E8');
+        sky.addColorStop(0.55, '#BDEFF0');
+        sky.addColorStop(1, '#FFF3DC');
+        g.fillStyle = sky;
+        g.fillRect(0, 0, W, horizon);
+
+        // sun
+        g.fillStyle = '#FFCB6B';
+        g.beginPath();
+        g.arc(W * 0.78, horizon * 0.42, Math.min(W, H) * 0.12, 0, Math.PI * 2);
+        g.fill();
+
+        // skyline
+        g.fillStyle = 'rgba(20,35,61,0.82)';
+        let x = 0;
+        let seed = 7;
+        while (x < W) {
+          seed = (seed * 9301 + 49297) % 233280;
+          const bw = 26 + (seed / 233280) * 70;
+          seed = (seed * 9301 + 49297) % 233280;
+          const bh = 30 + (seed / 233280) * horizon * 0.35;
+          g.fillRect(x, horizon - bh, bw, bh);
+          x += bw + 6;
+        }
+
+        // sea
+        const sea = g.createLinearGradient(0, horizon, 0, H * 0.62);
+        sea.addColorStop(0, '#2ED8C8');
+        sea.addColorStop(1, '#18AFA6');
+        g.fillStyle = sea;
+        g.fillRect(0, horizon, W, H * 0.62 - horizon);
+        g.strokeStyle = 'rgba(255,243,220,0.7)';
+        g.lineWidth = 2;
+        for (let i = 0; i < 7; i++) {
+          g.beginPath();
+          const y = horizon + 8 + i * ((H * 0.2) / 7);
+          for (let px = 0; px <= W; px += 16) {
+            g.lineTo(px, y + Math.sin(px * 0.02 + i) * 3);
+          }
+          g.stroke();
+        }
+
+        // beach
+        const beach = g.createLinearGradient(0, H * 0.62, 0, H * 0.72);
+        beach.addColorStop(0, '#F3D3A2');
+        beach.addColorStop(1, '#E7BE86');
+        g.fillStyle = beach;
+        g.fillRect(0, H * 0.62, W, H * 0.1);
+
+        // boardwalk buildings on the far side
+        const blocks = ['#FF6B5A', '#9BE8C4', '#FFCB6B', '#C9A7EB', '#FFF3DC'];
+        for (let i = 0; i < 9; i++) {
+          g.fillStyle = blocks[i % blocks.length];
+          const bx = (i / 9) * W - 20;
+          const by = horizon - H * 0.16;
+          const bw2 = W / 9 + 8;
+          const bh2 = H * (0.08 + ((i * 37) % 5) * 0.018);
+          g.fillRect(bx, by, bw2, bh2);
+          g.fillStyle = 'rgba(20,35,61,0.28)';
+          for (let wy = by + 8; wy < by + bh2 - 6; wy += 12) {
+            for (let wx = bx + 6; wx < bx + bw2 - 8; wx += 12) {
+              g.fillRect(wx, wy, 6, 5);
+            }
+          }
+        }
+
+        // road, perspective
+        g.fillStyle = '#4A5568';
+        g.beginPath();
+        g.moveTo(W * 0.36, H * 0.7);
+        g.lineTo(W * 0.64, H * 0.7);
+        g.lineTo(W * 1.15, H);
+        g.lineTo(W * -0.15, H);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = '#FFF3DC';
+        g.lineWidth = 5;
+        g.setLineDash([18, 18]);
+        g.beginPath();
+        g.moveTo(W * 0.5, H * 0.71);
+        g.lineTo(W * 0.5, H);
+        g.stroke();
+        g.setLineDash([]);
+        // curbs
+        g.strokeStyle = '#F3D3A2';
+        g.lineWidth = 6;
+        g.beginPath();
+        g.moveTo(W * 0.36, H * 0.7);
+        g.lineTo(W * -0.15, H);
+        g.moveTo(W * 0.64, H * 0.7);
+        g.lineTo(W * 1.15, H);
+        g.stroke();
+
+        // palms
+        const palm = (px, py, s, flip) => {
+          g.save();
+          g.translate(px, py);
+          g.scale(flip ? -s : s, s);
+          g.strokeStyle = '#14233D';
+          g.lineWidth = 5;
+          g.beginPath();
+          g.moveTo(0, 0);
+          g.quadraticCurveTo(-4, -60, 2, -110);
+          g.stroke();
+          g.fillStyle = '#14233D';
+          for (let i = 0; i < 7; i++) {
+            const a = -Math.PI + i * 0.42;
+            g.save();
+            g.translate(2, -110);
+            g.rotate(a);
+            g.beginPath();
+            g.ellipse(34, 0, 38, 7, 0, 0, Math.PI * 2);
+            g.fill();
+            g.restore();
+          }
+          g.restore();
+        };
+        palm(W * 0.08, H * 0.78, 1.15, false);
+        palm(W * 0.92, H * 0.76, 0.95, true);
+
+        // rider silhouette
+        const rx = W * 0.5;
+        const ry = H * 0.82;
+        const rs = Math.min(W, H) * 0.16;
+        g.fillStyle = '#14233D';
+        g.beginPath();
+        g.arc(rx - rs * 0.55, ry + rs * 0.4, rs * 0.52, 0, Math.PI * 2);
+        g.arc(rx + rs * 0.55, ry + rs * 0.4, rs * 0.52, 0, Math.PI * 2);
+        g.fill();
+        g.strokeStyle = '#14233D';
+        g.lineWidth = rs * 0.12;
+        g.beginPath();
+        g.moveTo(rx - rs * 0.55, ry + rs * 0.4);
+        g.lineTo(rx - rs * 0.1, ry - rs * 0.05);
+        g.lineTo(rx + rs * 0.25, ry + rs * 0.4);
+        g.lineTo(rx - rs * 0.35, ry + rs * 0.42);
+        g.lineTo(rx + rs * 0.55, ry + rs * 0.4);
+        g.stroke();
+        // pelican body
+        g.fillStyle = '#FFF3DC';
+        g.strokeStyle = '#14233D';
+        g.lineWidth = rs * 0.1;
+        g.beginPath();
+        g.ellipse(rx - rs * 0.05, ry - rs * 0.55, rs * 0.42, rs * 0.5, -0.2, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        // beak
+        g.fillStyle = '#FFCB6B';
+        g.beginPath();
+        g.moveTo(rx + rs * 0.15, ry - rs * 0.75);
+        g.quadraticCurveTo(rx + rs * 0.95, ry - rs * 0.72, rx + rs * 1.02, ry - rs * 0.58);
+        g.quadraticCurveTo(rx + rs * 0.9, ry - rs * 0.48, rx + rs * 0.2, ry - rs * 0.58);
+        g.closePath();
+        g.fill();
+        g.stroke();
+        // pouch
+        g.fillStyle = '#FF6B5A';
+        g.beginPath();
+        g.moveTo(rx + rs * 0.2, ry - rs * 0.6);
+        g.quadraticCurveTo(rx + rs * 0.75, ry - rs * 0.35, rx + rs * 0.85, ry - rs * 0.52);
+        g.quadraticCurveTo(rx + rs * 0.5, ry - rs * 0.3, rx + rs * 0.2, ry - rs * 0.55);
+        g.fill();
+        g.stroke();
+        // eye
+        g.fillStyle = '#14233D';
+        g.beginPath();
+        g.arc(rx + rs * 0.12, ry - rs * 0.82, rs * 0.07, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      paintScene();
+      window.addEventListener('resize', () => {
+        paintScene();
+      });
+
+      // ------------------------------------------------------------- mock game
+      const log = [];
+      window.__log = log;
+      const record = (name) => (arg) => log.push({ name, arg });
+
+      const state = {
+        haul: 1250,
+        banked: 600,
+        bestBanked: 4250,
+        heat: 2.2,
+        heatMax: 5,
+        wanted: 2,
+        combo: 3,
+        comboTimer: 4.2,
+        boost: 0.72,
+        boosting: false,
+        bikeName: 'BOMBER',
+        bikeColor: '#FF6B5A',
+        speedKph: 42,
+        feathers: 5,
+        feathersTotal: 12,
+        thefts: 2,
+        time: 143,
+        objective: 'STEAL A BIKE',
+        objectiveDist: 24,
+        safehouseDist: 120,
+        atSafehouse: false,
+        canBank: false,
+        busting: false,
+        paused: false,
+        mode: 'shift',
+        run: 3,
+      };
+
+      const callbacks = {
+        onStart: (mode) => log.push({ name: 'onStart', arg: mode, ui: true }),
+        onResume: () => log.push({ name: 'onResume', ui: true }),
+        onRestart: () => log.push({ name: 'onRestart', ui: true }),
+        onQuit: () => log.push({ name: 'onQuit', ui: true }),
+        onSettings: (s) => log.push({ name: 'onSettings', arg: JSON.parse(JSON.stringify(s || {})), ui: true }),
+        onAction: (name) => log.push({ name: 'onAction', arg: name, ui: true }),
+        onTouch: (info) => log.push({ name: 'onTouch', arg: info && info.type, ui: true }),
+      };
+
+      const ui = createUI(callbacks);
+      window.__ui = ui;
+      window.__state = state;
+      ui.setBest({ bestBanked: 4250, bestCombo: 7, runs: 23, thefts: 61, feathers: 88 });
+      ui.setSettings({ music: 0.7, sfx: 0.8, quality: 'auto', shake: true, reduceMotion: false, touchControls: false });
+
+      // keep a live HUD while scripts change screens
+      let raf = 0;
+      let last = performance.now();
+      function tick(now) {
+        const dt = (now - last) / 1000;
+        last = now;
+        state.time += dt;
+        state.speedKph = 38 + Math.sin(now / 900) * 9;
+        state.boost = Math.max(0.2, 0.72 + Math.sin(now / 700) * 0.18);
+        ui.setHUD(state, dt);
+        raf = requestAnimationFrame(tick);
+      }
+
+      ui.ready();
+      ui.showScreen('playing');
+      raf = requestAnimationFrame(tick);
+
+      window.demo = {
+        show: (name, data) => {
+          if (name === 'busted') {
+            ui.showScreen('busted', {
+              model: { ...state, heat: 5, wanted: 5, haul: 900, banked: 600 },
+              line: 'Riding suspiciously well. — Patrol Pelican #12',
+            });
+          } else {
+            ui.showScreen(name, data);
+          }
+        },
+        start(mode) {
+          log.push({ name: 'demo-start', arg: mode });
+          ui.showScreen('playing');
+        },
+        touch: (on) => ui.setTouchVisible(on),
+        hud: (patch) => Object.assign(state, patch || {}),
+        toast: (opts) => ui.showToast(opts || { eyebrow: 'THEFT', title: 'BIKE JACKED', body: 'CRUISER — banked +$120', tone: 'steal' }),
+        prompt: (opts) => ui.showPrompt(opts || { key: 'E', label: 'BANK THE HAUL', sub: '$600 · THE PERCH', progress: 0.62 }),
+        banner: (opts) => ui.banner(opts || { eyebrow: 'WANTED', title: 'PELICAN PATROL', sub: 'HEAT 3 — SHAKE THEM', tone: 'warn', ms: 60000 }),
+        flash: (tone) => ui.flash(tone || 'danger'),
+        log,
+        ui,
+      };
+    </script>
+  </body>
+</html>

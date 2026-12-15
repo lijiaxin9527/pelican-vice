@@ -1,0 +1,101 @@
+{
+  "desktop": {
+    "frame": 116,
+    "screen": "playing",
+    "playerBike": "bomber",
+    "speed": 3.287593565727368,
+    "pos": [
+      -1.9953553855245938,
+      0,
+      3.6
+    ],
+    "victims": 7,
+    "cops": 0,
+    "drawCalls": 372,
+    "triangles": 315838,
+    "haul": 0,
+    "heat": 0,
+    "stable": [
+      "bomber"
+    ],
+    "uiScreen": "playing",
+    "title": "PELICAN VICE — Santa Pelicano 1986"
+  },
+  "ride": {
+    "before": {
+      "x": -1.9953553855245938,
+      "sp": 3.287593565727368
+    },
+    "after": {
+      "x": 11.79173296591869,
+      "sp": 10.936137361308528
+    },
+    "moved": 13.787088351443284
+  },
+  "steer": {
+    "headingA": 2.75489137862301,
+    "headingD": 1.2362472038944858
+  },
+  "theft": {
+    "haul": 0,
+    "stable": [
+      "bomber"
+    ],
+    "bike": "bomber",
+    "thefts": 0
+  },
+  "bank": {
+    "haul": 0,
+    "banked": 0,
+    "best": 0
+  },
+  "pause": {
+    "paused": true,
+    "overlay": false,
+    "text": "PELICAN\nVICE\nPELICAN\nVICE\n6'2\"\n5'8\"\n5'2\"\n4'8\"\n4'2\"\n3'8\"\nBEAK VEGA\n0867\nHAUL\n×1\n$0\nBANKED\n$0\n0\n/\n12\n0\nNEXT\nSteal a ride\n14 M\nPERCH 97 M\nHEAT\nCOOL\nBEST\n$0\nRIDING\nBoardwalk Bomber\n21\nKPH\nBOOST\n100%\n0\n/\n12\n0:05\nE\nGRAB — Tiki Tank\nSarge Beaksley · $760 · 2.6m\nTHE PERCH\nNOTHING TO BANK\nGo take something t"
+  },
+  "bust": {
+    "screen": "busted",
+    "busted": true,
+    "text": "PELICAN\nVICE\nPELICAN\nVICE\n6'2\"\n5'8\"\n5'2\"\n4'8\"\n4'2\"\n3'8\"\nBEAK VEGA\n0867\nSANTA PELICANO P.D. · CASE #0867\nBOOKED\nPELICAN PATROL REPORT\nBUSTED\nCHARGE\n\nRECKLESS PELICANING\n\n“The patrol impounded your ride. And your dignity.”\n\nBIKE\nBOMBER\nBANKED\n$0\nHAUL LOST\n$150\nSURVIVED\n0:06\nRIDE AGAIN\nQUIT TO TITLE"
+  },
+  "restart": {
+    "screen": "playing",
+    "haul": 0,
+    "bike": "bomber",
+    "speed": 5.1211199850285
+  },
+  "title": {
+    "screen": "title",
+    "text": "PELICAN\nVICE\nPELICAN\nVICE\n6'2\"\n5'8\"\n5'2\"\n4'8\"\n4'2\"\n3'8\"\nBEAK VEGA\n0867\nVICE APPROVED\nCERTIFIED\n\nVICE\nKICK\nPELICANS\nNO REFUNDS\nEST.1986\nSANTA PELICANO · FLORIDA\n\nSTEAL BIKES. KICK PELICANS.\nOWN THE COAST.\n\nSTART A SHIFT\nTHE FULL VICE · HEAT "
+  },
+  "mobile": {
+    "frame": 163,
+    "drawCalls": 419,
+    "canvas": [
+      585,
+      1266
+    ],
+    "touchVisible": true,
+    "text": "PELICAN\nVICE\nPELICAN\nVICE\n6'2\"\n5'8\"\n5'2\"\n4'8\"\n4'2\"\n3'8\"\nBEAK VEGA\n0867\nHAUL\n×1\n$0\nBANKED\n$0\n0\n/\n12\n0\nNEXT\nSteal a ride\n39 M\nPERCH 74 M\nHEAT\nCOOL\nBEST\n$0\nRIDING\nBoardwalk Bomber\n8\nKPH\nBOOST\n100%\n0\n/\n12\n0:02\nE\nBANK THE HAUL\nHOW TO RIDE\nFIRST VICTIM AHEAD\nPedal w"
+  },
+  "errors": [],
+  "logTail": [
+    "debug: [vite] connecting...",
+    "debug: [vite] connected.",
+    "info: %cPELICAN VICE%c — ride safe-ish font-weight:bold;color:#FF4F9A color:#2ED8C8",
+    "warning: [.WebGL-0x4c00fb0c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost",
+    "log: THREE.WebGLRenderer: Context Lost.",
+    "log: THREE.WebGLRenderer: Context Restored.",
+    "warning: [.WebGL-0x4c001d5200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost",
+    "log: THREE.WebGLRenderer: Context Lost.",
+    "debug: [vite] connecting...",
+    "debug: [vite] connected.",
+    "info: %cPELICAN VICE%c — ride safe-ish font-weight:bold;color:#FF4F9A color:#2ED8C8",
+    "warning: [.WebGL-0x4c001ea200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: WebGL: CONTEXT_LOST_WEBGL: loseContext: context lost",
+    "log: THREE.WebGLRenderer: Context Lost."
+  ]
+}

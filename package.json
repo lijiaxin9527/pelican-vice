@@ -1,0 +1,22 @@
+{
+  "name": "pelican-vice",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Pelican Vice — a sun-soaked 3D bike-theft crime ride",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "smoke": "node tools/smoke.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "@fontsource/bungee": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.2.9"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0",
+    "vite": "^7.1.0"
+  }
+}
