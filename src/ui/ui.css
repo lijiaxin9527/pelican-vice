@@ -2,6 +2,7 @@
 @import '@fontsource/space-grotesk/400.css';
 @import '@fontsource/space-grotesk/500.css';
 @import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/zcool-kuaile/index.css';
 
 /* =========================================================================
    PELICAN VICE — UI
@@ -3025,5 +3026,89 @@ kbd {
 @media (max-height: 440px) and (orientation: landscape) {
   .pv.has-touch .hud__corner--bc {
     bottom: calc(var(--safe-b) + 14px);
+  }
+}
+
+
+/* =========================================================================
+   中文版排版：中文用 ZCOOL KuaiLe（标题）与系统黑体（正文）兜底。
+   ========================================================================= */
+.pv {
+  font-family: 'Space Grotesk', 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+}
+.pv .display,
+.pv .logo-wrap,
+.pv .logo-zh,
+.pv .btn,
+.pv .tag,
+.pv .hud .tag,
+.pv .heat__head,
+.pv .boost__head,
+.pv .dash,
+.pv .prompt,
+.pv .banner,
+.pv .toast,
+.pv .title-kicker,
+.pv .kicker-chip,
+.pv .sticker,
+.pv .price-tag,
+.pv .best-ticket__eyebrow,
+.pv .mug-card__pd,
+.pv .mug-card__stamp,
+.pv .runstats,
+.pv .pause-card__top,
+.pv .keyhint,
+.pv .set-slider,
+.pv .tbtn,
+.pv .touch__label,
+.pv .sheet h3,
+.pv .scoreboard,
+.pv .help-note {
+  font-family: 'Bungee', 'ZCOOL KuaiLe', 'Noto Sans SC', 'Noto Sans CJK SC',
+    'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  letter-spacing: 0.02em;
+}
+.pv .logo-zh {
+  display: block;
+  margin: -0.08em 0 0.02em;
+  font-size: clamp(30px, 4.2vw, 56px);
+  line-height: 1;
+  color: var(--navy);
+  -webkit-text-stroke: 1.5px var(--cream);
+  text-shadow: 4px 4px 0 var(--coral), 2px 2px 0 var(--navy);
+  transform: rotate(-1.2deg);
+  transform-origin: left center;
+}
+.pv .boot__logo { font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', sans-serif; }
+#boot .boot__logo,
+#boot .boot__status,
+#boot .boot__kicker,
+#boot .boot__fine {
+  font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', 'Noto Sans CJK SC', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+}
+
+/* Short landscape phones: keep the title actions from overlapping when the
+   Chinese labels are wider than the English mock. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .pv.has-touch .title-actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: min(300px, 54vw);
+    align-items: stretch;
+    gap: 7px;
+    margin-top: 2px;
+  }
+  .pv.has-touch .title-actions .btn--xl {
+    width: 100%;
+    min-height: 44px;
+  }
+  .pv.has-touch .title-actions .btn--ghost {
+    display: none;
+  }
+  .pv.has-touch .logo-zh {
+    font-size: clamp(24px, 4.6vw, 40px);
+    margin-top: -0.04em;
   }
 }

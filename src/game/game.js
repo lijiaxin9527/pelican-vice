@@ -216,8 +216,8 @@ export class Game {
     this.ui?.showScreen('playing', { mode: this.mode });
     this.ui?.setHUD(this.hudModel(), 0);
     this.ui?.banner({
-      title: this.mode === 'cruise' ? 'CORAL COAST' : 'SANTA PELICANO',
-      sub: this.mode === 'cruise' ? 'NO PATROL. NO RUSH. JUST SUN.' : 'SHIFT 01 · THE COAST IS YOURS',
+      title: this.mode === 'cruise' ? '珊瑚海岸' : '圣鹈鹕城',
+      sub: this.mode === 'cruise' ? '没有巡警。不用赶路。只有太阳。' : '第一单 · 整条海岸都是你的',
       tone: 'sun', ms: 3200,
     });
     this.audio?.setMode(this.mode === 'cruise' ? 'cruise' : 'cruise');
@@ -264,13 +264,13 @@ export class Game {
   _showTutorial() {
     const hints = this.mode === 'cruise'
       ? [
-          { title: 'JUST RIDE', body: 'W / ↑ pedal · S / ↓ brake · A D steer · C changes camera' },
+          { title: '随便骑骑', body: 'W / ↑ 油门 · S / ↓ 刹车 · A D 转向 · C 切换视角' },
         ]
       : [
-          { title: 'FIRST VICTIM AHEAD', body: 'Pedal with W / ↑. Pull alongside the pink fixie and press E / left click to grab.' },
+          { title: '第一个目标就在前面', body: '按 W / ↑ 蹬起来。贴到那辆粉色死飞旁边，按 E / 鼠标左键抢车。' },
         ];
     const h = hints[0];
-    this.toast({ eyebrow: 'HOW TO RIDE', title: h.title, body: h.body, tone: 'info', ms: 5200 });
+    this.toast({ eyebrow: '骑行提示', title: h.title, body: h.body, tone: 'info', ms: 5200 });
   }
 
   update(dt) {
@@ -296,7 +296,7 @@ export class Game {
       this.comboTimer = Math.max(0, this.comboTimer - dt);
       if (this.comboTimer <= 0 && this.combo > 1) {
         this.combo = 1;
-        this.ui?.showToast({ eyebrow: 'COMBO DROPPED', title: 'THE CHAIN IS COLD', body: 'Steal another ride to heat it back up.', tone: 'info', ms: 2200 });
+        this.ui?.showToast({ eyebrow: '连击断了', title: '链条凉了', body: '再偷一辆车，把连击烧起来。', tone: 'info', ms: 2200 });
       }
     }
     const sdt = dt * (this.slowmo > 0 ? 0.34 : 1);
@@ -334,12 +334,12 @@ export class Game {
     if (this.input.consume('pause')) { this.pause(); return; }
     if (this.input.consume('camera')) {
       const name = this.cameraRig.cycle();
-      this.toast({ eyebrow: 'CAMERA', title: name.toUpperCase(), tone: 'info', ms: 1200 });
+      this.toast({ eyebrow: '视角', title: name, tone: 'info', ms: 1200 });
     }
     if (this.input.consume('mute')) {
       this.muted = !this.muted;
       this.audio?.setMuted?.(this.muted);
-      this.toast({ eyebrow: 'AUDIO', title: this.muted ? 'MUTED' : 'SOUND ON', tone: 'info', ms: 1200 });
+      this.toast({ eyebrow: '声音', title: this.muted ? '静音' : '声音开启', tone: 'info', ms: 1200 });
     }
     if (this.input.consume('bell')) {
       this.audio?.play('bell');
@@ -361,7 +361,7 @@ export class Game {
     if (!found) {
       if (this.toastCooldown <= 0) {
         this.toastCooldown = 1.4;
-        this.toast({ eyebrow: 'NOTHING IN REACH', title: 'GET CLOSER', body: 'Pull alongside a rider or a loose bike.', tone: 'warn', ms: 1500 });
+        this.toast({ eyebrow: '够不着', title: '再靠近点', body: '贴到骑手或无人自行车旁边。', tone: 'warn', ms: 1500 });
       }
       return;
     }
@@ -370,7 +370,7 @@ export class Game {
     if (d > (found.kind === 'loose' ? 4.4 : GRAB_RADIUS)) {
       if (this.toastCooldown <= 0) {
         this.toastCooldown = 1.2;
-        this.toast({ eyebrow: 'MISSED', title: 'TOO FAR', body: 'Ease in a little closer.', tone: 'warn', ms: 1300 });
+        this.toast({ eyebrow: '失手', title: '太远了', body: '再往里靠一点。', tone: 'warn', ms: 1300 });
       }
       this.audio?.play('fail');
       return;
@@ -380,7 +380,7 @@ export class Game {
       if (rel > 8.5) {
         if (this.toastCooldown <= 0) {
           this.toastCooldown = 1.4;
-          this.toast({ eyebrow: 'TOO FAST', title: 'MATCH THEIR SPEED', body: 'Ease off the pedals, then grab.', tone: 'warn', ms: 1600 });
+          this.toast({ eyebrow: '太快了', title: '跟对方同速', body: '松点油门，保持并排再抢。', tone: 'warn', ms: 1600 });
         }
         this.audio?.play('warn');
         return;
@@ -439,15 +439,15 @@ export class Game {
     });
     this.ui?.flash('steal');
     this.toast({
-      eyebrow: def.id === 'goldwing' ? 'JACKPOT' : 'NEW RIDE',
+      eyebrow: def.id === 'goldwing' ? '中大奖' : '新车入库',
       title: def.name,
-      body: `+${fmtMoney(cash)} · lifted from ${victimName || 'a very surprised pelican'} · Q to switch`,
+      body: `+${fmtMoney(cash)} · 从 ${victimName || '一只非常震惊的鹈鹕'} 手里顺的 · Q 换车`,
       tone: 'steal', ms: 3200,
     });
     if (this.lastQuip) {
       setTimeout(() => {
         if (this.screen === 'playing') {
-          this.ui?.showToast({ eyebrow: 'THE VICTIM', title: '“' + this.lastQuip + '”', body: '', tone: 'info', ms: 3600 });
+          this.ui?.showToast({ eyebrow: '受害者', title: '“' + this.lastQuip + '”', body: '', tone: 'info', ms: 3600 });
         }
       }, 750);
     }
@@ -480,16 +480,16 @@ export class Game {
     this.audio?.play('kick');
     this.ui?.banner({
       title: KICK_LINES[(Math.random() * KICK_LINES.length) | 0],
-      sub: isCop ? 'THE PATROL IS NOT AMUSED' : 'FEATHERS EVERYWHERE · grab the loose bike',
+      sub: isCop ? '巡警很不高兴' : '羽毛满天飞 · 去捡那辆无主车',
       tone: 'warn', ms: 2000,
     });
     if (!isCop) {
       this.toast({
-        eyebrow: 'KICKED', title: 'LOOSE BIKE!', body: 'Circle back and press E to grab the riderless bike.',
+        eyebrow: '踹飞了', title: '无主车！', body: '绕回去，按 E 抢走这辆没人骑的车。',
         tone: 'warn', ms: 2500,
       });
     } else {
-      this.toast({ eyebrow: 'COP KICKED', title: victim.name?.toUpperCase() || 'PATROL DOWN', body: 'That’s +1 heat and +0 regrets.', tone: 'warn', ms: 2400 });
+      this.toast({ eyebrow: '踹了巡警', title: victim.name || '巡警倒地', body: '通缉 +1，后悔 +0。', tone: 'warn', ms: 2400 });
       this.copDownCount += 1;
     }
   }
@@ -503,7 +503,7 @@ export class Game {
     if (!this.stable.length) return;
     const next = (this.bikeIndex + (dir > 0 ? 1 : this.stable.length - 1)) % this.stable.length;
     if (next === this.bikeIndex) {
-      this.toast({ eyebrow: 'STABLE', title: 'ONLY ONE RIDE', body: 'Steal another bike to build the stable.', tone: 'info', ms: 1400 });
+      this.toast({ eyebrow: '车库', title: '只有一辆车', body: '再偷一辆，扩充你的车库。', tone: 'info', ms: 1400 });
       return;
     }
     const id = this.stable[next];
@@ -515,7 +515,7 @@ export class Game {
     this.audio?.play('swap');
     this.cameraRig.punchFov(4);
     this.particles?.spawnSparks(_p.copy(this.player.pos).add(_v.set(0, 0.8, 0)), 10, BIKES[id].color);
-    this.toast({ eyebrow: 'SWITCHED', title: BIKES[id].name, body: BIKES[id].desc, tone: 'info', ms: 2600 });
+    this.toast({ eyebrow: '已换车', title: BIKES[id].name, body: BIKES[id].desc, tone: 'info', ms: 2600 });
   }
 
   _unstick() {
@@ -531,12 +531,12 @@ export class Game {
       this.player.heading = this.env.start.heading;
       this.player.speed = 0;
       this.cameraRig.reset(this.player);
-      this.toast({ eyebrow: 'RESET', title: 'BACK ON THE BOULEVARD', tone: 'info', ms: 1500 });
+      this.toast({ eyebrow: '复位', title: '回到大道', tone: 'info', ms: 1500 });
     } else {
       this.player.pos.copy(this.player.lastSafe);
       this.player.heading = this.player.lastSafeHeading;
       this.player.speed = 0;
-      this.toast({ eyebrow: 'RESET', title: 'BACK ON TRACK', tone: 'info', ms: 1200 });
+      this.toast({ eyebrow: '复位', title: '回到正轨', tone: 'info', ms: 1200 });
     }
   }
 
@@ -557,7 +557,7 @@ export class Game {
         if (this.heat === 0) {
           this.heatSight = 0;
           this.audio?.stopSiren?.();
-          this.ui?.banner({ title: 'PATROL LOST', sub: 'HEAT CLEARED · BANK IT OR SEND IT', tone: 'good', ms: 2600 });
+          this.ui?.banner({ title: '甩掉巡警', sub: '通缉解除 · 存钱还是继续冲？', tone: 'good', ms: 2600 });
           this.audio?.play('success');
         }
       }
@@ -585,7 +585,7 @@ export class Game {
     const atSafe = dbank < BANK_RADIUS;
     if (atSafe && this.haul > 0 && Math.abs(this.player.speed) < 6) {
       this.prompt = {
-        key: 'E', label: 'BANK THE HAUL', sub: `${fmtMoney(this.haul)} → The Perch`, kind: 'bank',
+        key: 'E', label: '把赃款存了', sub: `${fmtMoney(this.haul)} → 栖木`, kind: 'bank',
       };
       this.ui?.showPrompt(this.prompt);
       return;
@@ -600,8 +600,8 @@ export class Game {
       const tooFast = rel > 8.5;
       this.prompt = {
         key: 'E',
-        label: inRange ? (tooFast ? 'MATCH SPEED TO GRAB' : `GRAB — ${def.name}`) : `CATCH — ${def.name}`,
-        sub: `${obj.name || STYLES[obj.style]?.label || 'RIDER'} · ${fmtMoney(def.value)} · ${Math.round(found.d * 10) / 10}m${tooFast ? ' · ease off' : ''}`,
+        label: inRange ? (tooFast ? '同速才能抢' : `抢 — ${def.name}`) : `追上 — ${def.name}`,
+        sub: `${obj.name || STYLES[obj.style]?.label || '骑手'} · ${fmtMoney(def.value)} · ${Math.round(found.d * 10) / 10}m${tooFast ? ' · 松油门' : ''}`,
         kind: 'grab',
         progress: inRange && !tooFast ? 1 : 0,
       };
@@ -638,10 +638,10 @@ export class Game {
     this.audio?.play('pickup');
     this.cameraRig.punchFov(2);
     this.ui?.showToast({
-      eyebrow: 'GOLDEN FEATHER', title: `${this.feathers} / ${this.featherTotal}`, body: '+$150 · turbo topped up', tone: 'good', ms: 2200,
+      eyebrow: '金色羽毛', title: `${this.feathers} / ${this.featherTotal}`, body: '+$150 · 涡轮加满', tone: 'good', ms: 2200,
     });
     if (this.feathers === this.featherTotal && this.featherTotal > 0) {
-      this.ui?.banner({ title: 'FULL PLUMAGE', sub: 'ALL GOLDEN FEATHERS FOUND · +$1000', tone: 'good', ms: 3000 });
+      this.ui?.banner({ title: '羽翼丰满', sub: '集齐所有金色羽毛 · +$1000', tone: 'good', ms: 3000 });
       this.haul += 1000;
       this.audio?.play('success');
     }
@@ -661,11 +661,11 @@ export class Game {
 
   bankHaul() {
     if (this.haul <= 0) {
-      this.toast({ eyebrow: 'THE PERCH', title: 'NOTHING TO BANK', body: 'Go take something that isn’t yours.', tone: 'warn', ms: 2000 });
+      this.toast({ eyebrow: '栖木', title: '没东西可存', body: '去拿点不属于你的东西。', tone: 'warn', ms: 2000 });
       return;
     }
     if (this.mode === 'cruise') {
-      this.toast({ eyebrow: 'CRUISE MODE', title: 'NO SCORE, NO STRESS', body: 'Start a shift if you want the heat.', tone: 'info', ms: 2400 });
+      this.toast({ eyebrow: '巡航模式', title: '不计分，不着急', body: '想找刺激就开一单。', tone: 'info', ms: 2400 });
       return;
     }
     const amount = this.haul;
@@ -683,14 +683,14 @@ export class Game {
     this.particles?.spawnConfetti(_p.copy(this.player.pos).add(_v.set(0, 2.2, 0)), 34);
     this.ui?.banner({
       title: BANK_LINES[(Math.random() * BANK_LINES.length) | 0],
-      sub: `+${fmtMoney(amount)} SECURED · TOTAL ${fmtMoney(this.banked)}`,
+      sub: `+${fmtMoney(amount)} 已入账 · 总计 ${fmtMoney(this.banked)}`,
       tone: 'good', ms: 3200,
     });
     this.ui?.flash('good');
     this.save.bestBanked = Math.max(this.save.bestBanked || 0, this.banked);
     this.save.bestCombo = Math.max(this.save.bestCombo || 1, this.combo);
     this._queueSave();
-    this.toast({ eyebrow: 'THE PERCH', title: 'HAUL BANKED', body: `${fmtMoney(amount)} is safe. Heat cleared. Go bigger.`, tone: 'good', ms: 3200 });
+    this.toast({ eyebrow: '栖木', title: '赃款已存', body: `${fmtMoney(amount)} 已安全。通缉清零。去搞票更大的。`, tone: 'good', ms: 3200 });
   }
 
   _triggerBust() {
@@ -706,7 +706,7 @@ export class Game {
     this.audio?.play('bust');
     this.audio?.stopSiren?.();
     this.particles?.spawnFeathers(_p.copy(this.player.pos).add(_v.set(0, 1.2, 0)), 42, 0xfff3dc, 1.6);
-    this.ui?.banner({ title: 'BUSTED', sub: 'THE PATROL HAS YOU', tone: 'bad', ms: 1800 });
+    this.ui?.banner({ title: '被抓了', sub: '巡警逮住你了', tone: 'bad', ms: 1800 });
     this.ui?.flash('bad');
     this.save.busts = (this.save.busts || 0) + 1;
     this._queueSave();
@@ -730,7 +730,7 @@ export class Game {
       bike: this.player.def.short,
       bustLine: this.bustLine,
       line: this.bustLine,
-      charge: this.thefts > 0 ? 'GRAND THEFT BICYCLE' : 'RECKLESS PELICANING',
+      charge: this.thefts > 0 ? '重大自行车盗窃' : '危险骑鹈鹕',
       feathers: this.feathers,
       mode: this.mode,
     };
@@ -803,7 +803,7 @@ export class Game {
     const dSafe = Math.hypot(p.pos.x - safe.x, p.pos.z - safe.z);
     let objective, dist = 0;
     if (this.mode === 'cruise') {
-      objective = this.feathers < this.featherTotal ? 'Find golden feathers' : 'Cruise the Coral Coast';
+      objective = this.feathers < this.featherTotal ? '寻找金色羽毛' : '沿着珊瑚海岸兜风';
       dist = dSafe;
     } else if (this.heat >= 1) {
       objective = OBJECTIVES.escape;
@@ -927,7 +927,7 @@ export class Game {
     const cop = (this.traffic?.cops || []).find((c) => c.alive);
     const line = COP_BARKS[(Math.random() * COP_BARKS.length) | 0];
     this.ui?.showToast({
-      eyebrow: cop?.name?.toUpperCase() || 'SPB BIKE PATROL',
+      eyebrow: cop?.name || '圣鹈鹕自行车巡警',
       title: '“' + line + '”',
       body: '',
       tone: 'warn',
@@ -941,7 +941,7 @@ export class Game {
       this.radioTimer = 38 + Math.random() * 30;
       const line = RADIO_LINES[this.radioIndex % RADIO_LINES.length];
       this.radioIndex += 1;
-      this.ui?.showToast({ eyebrow: 'KPEL 88.8 · THE BEAK', title: line, body: '', tone: 'info', ms: 4200 });
+      this.ui?.showToast({ eyebrow: 'KPEL 88.8 · 大嘴调频', title: line, body: '', tone: 'info', ms: 4200 });
     }
   }
 

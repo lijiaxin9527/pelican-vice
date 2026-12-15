@@ -1,91 +1,78 @@
-# PELICAN VICE
+# 鹈鹕风云 PELICAN VICE
 
-A sun-soaked, funny 3D open-boulevard crime ride. You are **Marlon “The Beak” Vega**, a pelican
-with a taste for other pelicans' bicycles. Ride the Coral Coast, steal rides, kick riders into
-sprays of feathers, dodge the Santa Pelicano Bike Patrol, and bank the haul at The Perch before
-you get busted.
+一款阳光、欠揍、能自由乱逛的 3D 偷车犯罪游戏。你是圣鹈鹕城的 **马龙·“大嘴”·维加**——一只
+对别人的自行车特别有品味的鹈鹕。沿着珊瑚海岸抢车、把骑手踹进漫天羽毛、甩掉圣鹈鹕自行车
+巡警，在“栖木”把赃款存好，然后去搞一票更大的。
 
-Built with **three.js**, plain ES modules and Vite. Every model, texture, sign and note is
-generated in code — no external art or audio assets.
+three.js + 原生 ES 模块 + Vite。所有模型、贴图、招牌、音乐和音效都由代码生成，没有外部素材。
 
-## Play
+## 开始玩
+
+打开：**https://lijiaxin9527.github.io/pelican-vice/**
+
+本地运行：
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the printed local URL. The game starts immediately: you are already in the street, on a
-bike, with your first victim ahead.
+打开终端打印的地址即可。游戏直接从街上开始：你已经骑在车上，第一个目标就在前方。
 
-Production build:
+## 操作
 
-```bash
-npm run build
-npm run preview
-```
-
-## Controls
-
-| Action | Keyboard / mouse | Touch |
+| 动作 | 键盘 / 鼠标 | 触屏 |
 |---|---|---|
-| Throttle / pedal | `W` / `↑` | left stick up |
-| Brake / reverse | `S` / `↓` | left stick down, or BRAKE |
-| Steer left / right | `A` / `←`, `D` / `→` | left stick left/right |
-| Boost (hold) | `Shift` | BOOST |
-| Kick a rider | `Space` / right mouse | KICK |
-| Grab a bike | `E` / left mouse | GRAB |
-| Switch stolen bike | `Q` / mouse wheel | SWAP |
-| Camera | `C` | camera button |
-| Bell | `H` | bell button |
-| Reset if stuck | `R` | — |
-| Pause | `P` / `Esc` | pause button |
+| 蹬车 / 油门 | `W` / `↑` | 左摇杆向上 |
+| 刹车 / 倒车 | `S` / `↓` | 摇杆向下，或“刹车” |
+| 左转 / 右转 | `A` `←` / `D` `→` | 左摇杆左右 |
+| 涡轮加速（按住） | `Shift` | 涡轮 |
+| 踹飞骑手 | `Space` / 鼠标右键 | 踹 |
+| 抢车 | `E` / 鼠标左键 | 抢车 |
+| 换车 | `Q` / 滚轮 | 换车 |
+| 切换视角 | `C` | 视角按钮 |
+| 按铃 | `H` | 按铃按钮 |
+| 卡住时复位 | `R` | — |
+| 暂停 | `P` / `Esc` | 暂停按钮 |
 
-Steering is always relative to the bike. `A` turns the bike screen-left, even in the widest
-camera.
+转向永远跟着车头：按 `A`，不管镜头怎么摆，车都会朝屏幕左边转。
 
-## The loop
+## 玩法
 
-- **Steal** by pulling alongside a rider and grabbing. You take their bike and add it to your
-  stable; `Q` swaps instantly, keeping your speed.
-- **Kick** sends a rider tumbling and leaves their bike loose. Circle back and grab it.
-- **Heat** rises with every crime. Cops chase harder as it climbs. Lose them by breaking line of
-  sight — duck into a side street, drop to the beach, or outrun them.
-- **Bank** at The Perch (the glowing aqua beacon) to secure your carried haul and clear heat.
-  Banked money is safe; carried money is lost if you are busted.
-- **Combo** multiplies bike values up to ×5. Keep stealing before the chain cools.
-- **Golden feathers** are hidden around the coast. Each one pays and tops up your turbo.
-- **Cruise** from the title screen has no patrol and no pressure — just the coast, the pier and
-  the radio.
+- **抢车**：贴到骑手旁边按 `E`。车会进你的车库，按 `Q` 瞬间换车，速度不断。
+- **踹人**：一脚把骑手踹飞，地上会留下一辆无主车，绕回去按 `E` 白捡。
+- **通缉**：每犯一次事通缉值都会涨，巡警越来越多。钻小巷、上海滩、拉开距离，或者踹翻
+  巡警，都能把他们甩掉。
+- **栖木存钱**：带着赃款回到发光的“栖木”信标，按 `E` 存钱并清空通缉。存进去的钱安全，
+  身上的赃款被抓就没了。
+- **连击**：连续抢车最多 ×5 倍。存钱会清空连击，自己权衡。
+- **金色羽毛**：海岸上藏着 12 根，每根都给钱和涡轮。
+- **自由巡航**：标题画面可选，不招巡警、不计分，纯兜风听歌。
 
-## Tech notes
+## 技术结构
 
-- `src/world/environment.js` — procedural Coral Coast: custom ocean shader, boulevard, blocks,
-  palms, Pier 9 and Ferris wheel, skyline, skyline haze, colliders, safehouse and feather spots.
-- `src/world/rig.js` — procedural pelican + bicycle rig with animated pedalling, lean, kick,
-  grab, wheelie and tumble.
-- `src/game/game.js` — run state, theft/kick/chase/bank/bust loop, markers and feedback.
-- `src/game/player.js` — weighty arcade bicycle physics.
-- `src/game/ai.js` — traffic, victims, patrol cops and loose bikes.
-- `src/audio/audio.js` — original code-generated soundtrack (title, cruise, chase) and SFX.
-- `src/ui/` — HUD, menus, touch controls.
+- `src/world/environment.js` — 珊瑚海岸：自定义海面、林荫大道、街区、棕榈、9 号栈桥和
+  摩天轮、天际线、碰撞、栖木、金色羽毛点。
+- `src/world/rig.js` — 程序化鹈鹕 + 自行车骨架与动画（蹬踏、压弯、踹、抢、翘头、翻滚）。
+- `src/game/game.js` — 一单游戏的全部状态：抢车、踹人、追捕、存钱、被抓、连击和反馈。
+- `src/game/player.js` — 有重量的街机自行车物理。
+- `src/game/ai.js` — 车流、受害者、巡警和无主车。
+- `src/audio/audio.js` — 原创代码合成配乐（巡航 / 追捕 / 标题）和音效。
+- `src/ui/` — HUD、菜单、触屏按键、中文排版。
 
-Smoke test (needs a dev server running):
+冒烟测试（需要先开着 dev server）：
 
 ```bash
 node tools/smoke.mjs http://127.0.0.1:5173
 ```
 
-It checks frame growth, a ride, a steal, a bank, pause, bust, restart and title, and saves
-desktop/mobile screenshots to `shots/`.
+## 演员表
 
-## Cast & coast
+- **马龙·“大嘴”·维加** — 退役特技鹈鹕，青绿色飞行夹克，你的主角。
+- **大块头格斯·古拉**、**波谢特·拉包**、**邋遢史蒂夫**、**咪咪·拉芙**、**阳光桑尼** 和游客们 —
+  即将被你“优化座驾”的受害者。
+- **圣鹈鹕自行车巡警** — 克莱图斯警官、迪娜副警长、比克斯利警长、普卢姆学员。
+- **珊瑚海岸 / 圣鹈鹕城** — 大道、木板路、海滩、9 号栈桥、摩天轮、鹈鹕汽车旅馆和**栖木**。
+- **KPEL 88.8 “大嘴调频”** — 原创合成日落放克电台，巡航、追捕、标题三套曲目。
 
-- **Marlon “The Beak” Vega** — retired stunt pelican in a teal bomber jacket. Your guy.
-- **Big Gus Gular**, **Pouchette LaPouch**, **Skeevy Steve**, **Mimi LaPouf**, **Sunny Delight** and the tourists — the rides you are about to improve.
-- **The Santa Pelicano Bike Patrol** — Officer Cletus, Deputy Dina, Sarge Beaksley and Cadet Plume.
-- **Coral Coast / Santa Pelicano** — boulevard, boardwalk, beach, Pier 9, the Ferris wheel, the Pelican Motel and **The Perch**.
-- **KPEL 88.8 “The Beak”** — an original code-synthesised sunset-funk station with cruise, chase and title cues.
-
-No external art, audio, fonts or network requests. Built to run from a static folder (GitHub Pages),
-on a 13" screen or a phone, with keyboard + mouse or touch.
+没有外部美术、音频、字体或网络请求，纯静态站点即可跑。

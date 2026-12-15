@@ -221,7 +221,7 @@ cameraRig.snap(game.player);
 ui.setBest?.(game.titleData());
 setTimeout(() => {
   if (game.screen === 'playing' && !game.paused) {
-    ui.showToast({ eyebrow: 'KPEL 88.8 · THE BEAK', title: 'Two wheels, no rules, one very long coastline.', body: 'First victim dead ahead. Show them the beak.', tone: 'info', ms: 4200 });
+    ui.showToast({ eyebrow: 'KPEL 88.8 · 大嘴调频', title: '两个轮子，没有规则，一条望不到头的海岸线。', body: '第一个目标就在前面。让他们见识见识你的嘴。', tone: 'info', ms: 4200 });
   }
 }, 3400);
 
@@ -321,13 +321,13 @@ document.addEventListener('visibilitychange', () => {
 
 window.addEventListener('error', (e) => {
   errorCount += 1;
-  document.title = 'PELICAN VICE — ERROR: ' + (e.message || 'unknown');
+  document.title = '鹈鹕风云 — 出错了：' + (e.message || '未知错误');
   if (window.__PELICAN__) window.__PELICAN__.errors = errorCount;
   console.error('[pelican-vice]', e.error || e.message);
 });
 window.addEventListener('unhandledrejection', (e) => {
   errorCount += 1;
-  document.title = 'PELICAN VICE — ERROR: ' + (e.reason?.message || 'promise');
+  document.title = '鹈鹕风云 — 出错了：' + (e.reason?.message || '异步错误');
   if (window.__PELICAN__) window.__PELICAN__.errors = errorCount;
   console.error('[pelican-vice] unhandled', e.reason);
 });
@@ -362,4 +362,4 @@ setTimeout(() => {
   if (splash) splash.style.opacity = '0';
 }, 5000);
 
-console.info('%cPELICAN VICE%c — ride safe-ish', 'font-weight:bold;color:#FF4F9A', 'color:#2ED8C8');
+console.info('%c鹈鹕风云 PELICAN VICE%c — 骑得安全点，大概', 'font-weight:bold;color:#FF4F9A', 'color:#2ED8C8');

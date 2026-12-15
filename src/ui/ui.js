@@ -1,4 +1,4 @@
-// PELICAN VICE — UI overlay
+// 鹈鹕风云 — UI overlay
 // "Miami Vice 1986 crime poster meets cartoon sticker sheet."
 //
 // createUI(callbacks) builds every pixel over the three.js canvas and returns the
@@ -83,12 +83,12 @@ const DEFS = `
   <symbol id="logo-word" viewBox="0 0 660 330">
     <g font-family="Bungee, 'Arial Black', Impact, sans-serif" font-weight="400"
        letter-spacing="1" transform="translate(9,11)" fill="#14233D">
-      <text x="6" y="140" font-size="118" textLength="628" lengthAdjust="spacingAndGlyphs">PELICAN</text>
+      <text x="6" y="140" font-size="118" textLength="628" lengthAdjust="spacingAndGlyphs">鹈鹕</text>
       <text x="30" y="306" font-size="150" textLength="470" lengthAdjust="spacingAndGlyphs">VICE</text>
     </g>
     <g font-family="Bungee, 'Arial Black', Impact, sans-serif" font-weight="400"
        letter-spacing="1" stroke="#14233D" stroke-width="9" paint-order="stroke" stroke-linejoin="round">
-      <text x="6" y="140" font-size="118" textLength="628" lengthAdjust="spacingAndGlyphs" fill="#FF4F9A">PELICAN</text>
+      <text x="6" y="140" font-size="118" textLength="628" lengthAdjust="spacingAndGlyphs" fill="#FF4F9A">鹈鹕</text>
       <text x="30" y="306" font-size="150" textLength="470" lengthAdjust="spacingAndGlyphs" fill="#2ED8C8">VICE</text>
     </g>
     <path d="m640 18 7 21 21 7-21 7-7 21-7-21-21-7 21-7z" fill="#FFCB6B" stroke="#14233D" stroke-width="4" stroke-linejoin="round"/>
@@ -210,7 +210,7 @@ const DEFS = `
       <path d="M42 266h156M42 284h156" stroke-width="1.5" opacity=".35"/>
       <path d="M86 261v28" stroke-width="1.5" opacity=".35"/>
       <path d="M154 261v28" stroke-width="1.5" opacity=".35"/>
-      <text x="70" y="281" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" stroke="none" fill="#14233D">BEAK VEGA</text>
+      <text x="70" y="281" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" stroke="none" fill="#14233D">大嘴·维加</text>
       <text x="176" y="281" text-anchor="middle" font-family="'Space Grotesk', sans-serif" font-size="15" font-weight="700" stroke="none" fill="#FF4F9A">0867</text>
     </g>
   </symbol>
@@ -256,22 +256,22 @@ const DEFS = `
 
 /* ----------------------------------------------------------- hud defaults */
 
-const HEAT_WORDS = ['COOL', 'NOSY', 'WARM', 'HOT', 'TOASTY', 'MELTING'];
+const HEAT_WORDS = ['冷静', '留意', '升温', '烫手', '焦香', '爆表'];
 const BUST_LINES = [
-  '"Riding suspiciously well." — Patrol Pelican #12',
-  '"Suspect claimed the bike was \'borrowed\'. It was not."',
-  '"Fled the scene at a leisurely 42 km/h."',
-  '"Wings were up. Paperwork was not."',
-  '"No pelicans were harmed. Several were kicked."',
-  '"The beach will remember this."',
-  '"He was not wearing a helmet. He was wearing charm."',
+  '“骑得可疑地熟练。”——12 号巡逻鹈鹕',
+  '“嫌犯声称自行车是‘借’的。并不是。”',
+  '“以悠闲的 42 公里时速逃离现场。”',
+  '“翅膀举起来了，笔录没写。”',
+  '“没有鹈鹕受伤。有几只被踹了。”',
+  '“这片海滩会记住今天。”',
+  '“他没戴头盔。他戴的是魅力。”',
 ];
 const CHARGES = [
-  'GRAND THEFT BICYCLE',
-  'RECKLESS PELICANRY',
-  'UNAUTHORISED BORROWING',
-  'FLYING WITHOUT A PERMIT',
-  'EXCESSIVE COASTAL CHARM',
+  '重大自行车盗窃',
+  '危险骑鹈鹕',
+  '未经许可借用',
+  '无证飞行',
+  '海岸魅力超标',
 ];
 
 /* --------------------------------------------------------------- template */
@@ -282,17 +282,17 @@ function buildTemplate() {
   <svg class="pv-defs" aria-hidden="true" focusable="false">${DEFS}</svg>
 
   <!-- ============================================================ HUD -->
-  <div class="hud" data-hud-root aria-label="Ride status">
+  <div class="hud" data-hud-root aria-label="骑行状态">
     <div class="hud__corner hud__corner--tl">
       <div class="haul panel">
         <div class="haul__head">
-          <span class="tag"><span class="tag__dot"></span>HAUL</span>
+          <span class="tag"><span class="tag__dot"></span>赃款</span>
           <span class="combo" data-combo>${icon('i-feather')}<b data-hud="combo">&times;1</b></span>
         </div>
         <div class="haul__value" data-hud="haul">$0</div>
         <div class="haul__combo-bar" data-combo-bar><i data-hud="comboBar"></i></div>
         <div class="haul__rows">
-          <span class="haul__row"><span>BANKED</span><b data-hud="banked">$0</b></span>
+          <span class="haul__row"><span>已存</span><b data-hud="banked">$0</b></span>
         </div>
         <div class="haul__foot">
           <span class="haul__stat">${icon('i-feather')}<b data-hud="feathers">0</b><span>/</span><span data-hud="feathersTotal">12</span></span>
@@ -303,27 +303,27 @@ function buildTemplate() {
 
     <div class="hud__corner hud__corner--tc">
       <div class="objective panel" data-objective>
-        <span class="objective__k">NEXT</span>
-        <span class="objective__label" data-hud="objective">GET MOVING</span>
+        <span class="objective__k">下一步</span>
+        <span class="objective__label" data-hud="objective">出发</span>
         <span class="objective__dist" data-hud="objectiveDist"></span>
-        <span class="objective__perch" data-perch>${icon('i-perch')}<span data-hud="safehouseDist">THE PERCH</span></span>
+        <span class="objective__perch" data-perch>${icon('i-perch')}<span data-hud="safehouseDist">栖木</span></span>
       </div>
     </div>
 
     <div class="hud__corner hud__corner--tr">
       <div class="hud__tools">
-        <button class="iconbtn iconbtn--paper" type="button" data-cb="pause" aria-label="Pause game">
+        <button class="iconbtn iconbtn--paper" type="button" data-cb="pause" aria-label="暂停游戏">
           ${icon('i-pause')}
         </button>
-        <button class="iconbtn iconbtn--paper touch-only" type="button" data-act="camera" aria-label="Change camera">
+        <button class="iconbtn iconbtn--paper touch-only" type="button" data-act="camera" aria-label="切换视角">
           ${icon('i-camera')}
         </button>
-        <button class="iconbtn iconbtn--paper touch-only" type="button" data-act="bell" aria-label="Ring the bell">
+        <button class="iconbtn iconbtn--paper touch-only" type="button" data-act="bell" aria-label="按铃">
           ${icon('i-bell')}
         </button>
       </div>
       <div class="heat panel" data-heat-panel>
-        <div class="heat__head"><span>HEAT</span><b class="heat__word" data-hud="heatWord">COOL</b></div>
+        <div class="heat__head"><span>通缉</span><b class="heat__word" data-hud="heatWord">冷静</b></div>
         <div class="heat__pips" data-heat-pips>
           <i class="pip">${icon('i-flame')}</i>
           <i class="pip">${icon('i-flame')}</i>
@@ -331,7 +331,7 @@ function buildTemplate() {
           <i class="pip">${icon('i-flame')}</i>
           <i class="pip">${icon('i-flame')}</i>
         </div>
-        <div class="heat__best"><span>BEST</span><b data-hud="best">$0</b></div>
+        <div class="heat__best"><span>纪录</span><b data-hud="best">$0</b></div>
       </div>
     </div>
 
@@ -339,11 +339,11 @@ function buildTemplate() {
       <div class="dash panel">
         <div class="dash__top">
           <span class="dash__dot" data-hud="bikeColor"></span>
-          <span class="dash__bike"><span>RIDING</span><b data-hud="bikeName">BOMBER</b></span>
-          <span class="dash__speed"><b data-hud="speed">0</b><span>KPH</span></span>
+          <span class="dash__bike"><span>座驾</span><b data-hud="bikeName">海滨轰炸机</b></span>
+          <span class="dash__speed"><b data-hud="speed">0</b><span>KM/H</span></span>
         </div>
         <div class="boost">
-          <div class="boost__head"><span>BOOST</span><b data-hud="boostPct">100%</b></div>
+          <div class="boost__head"><span>涡轮</span><b data-hud="boostPct">100%</b></div>
           <div class="boost__segs" data-boost-segs>
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
@@ -358,7 +358,7 @@ function buildTemplate() {
     <div class="hud__corner hud__corner--bc">
       <div class="prompt" data-prompt role="status">
         <span class="prompt__key" data-prompt-key>E</span>
-        <span class="prompt__text"><b data-prompt-label>BANK THE HAUL</b><span data-prompt-sub></span></span>
+        <span class="prompt__text"><b data-prompt-label>把赃款存了</b><span data-prompt-sub></span></span>
         <span class="prompt__progress" data-prompt-progress><i data-prompt-bar></i></span>
       </div>
     </div>
@@ -374,7 +374,7 @@ function buildTemplate() {
   <div class="flash" data-flash aria-hidden="true"></div>
 
   <!-- ========================================================== TITLE -->
-  <section class="screen screen--title" data-screen-el="title" aria-label="Pelican Vice — title">
+  <section class="screen screen--title" data-screen-el="title" aria-label="鹈鹕风云 — 标题">
     <div class="title-bg" aria-hidden="true">
       <div class="title-rays"></div>
       <div class="title-sun"></div>
@@ -386,107 +386,108 @@ function buildTemplate() {
       <div class="title-art">
         <div class="badge">
           <span class="badge__ring" aria-hidden="true"></span>
-          <svg class="badge__art" viewBox="0 0 420 320" role="img" aria-label="A pelican riding a stolen bicycle">
+          <svg class="badge__art" viewBox="0 0 420 320" role="img" aria-label="一只骑着赃车的鹈鹕">
             <use href="#pv-pelican-bike"></use>
           </svg>
-          <span class="badge__label">VICE&nbsp;APPROVED</span>
+          <span class="badge__label">罪恶认证</span>
         </div>
-        <span class="sticker sticker--cert">CERTIFIED<br /><b>VICE</b></span>
-        <span class="sticker sticker--kick">KICK<br />PELICANS</span>
-        <span class="sticker sticker--refund">NO REFUNDS</span>
-        <span class="price-tag">EST.<b>1986</b></span>
+        <span class="sticker sticker--cert">认证<br /><b>VICE</b></span>
+        <span class="sticker sticker--kick">踹<br />鹈鹕</span>
+        <span class="sticker sticker--refund">概不退换</span>
+        <span class="price-tag">始于<b>1986</b></span>
       </div>
     </div>
 
     <div class="title-content">
-      <div class="title-kicker"><span class="kicker-chip">SANTA PELICANO · FLORIDA</span><span class="kicker-line"></span></div>
+      <div class="title-kicker"><span class="kicker-chip">圣鹈鹕城 · 佛罗里达</span><span class="kicker-line"></span></div>
       <h1 class="logo-wrap">
-        <svg class="logo" viewBox="0 0 660 330" role="img" aria-label="Pelican Vice">
+        <svg class="logo" viewBox="0 0 660 330" role="img" aria-label="鹈鹕风云 PELICAN VICE">
           <use href="#logo-word"></use>
         </svg>
+        <span class="logo-zh" aria-hidden="true">鹈鹕风云</span>
       </h1>
-      <p class="tagline">STEAL BIKES. KICK PELICANS.<br /><b>OWN THE COAST.</b></p>
+      <p class="tagline">偷车。踹鹈鹕。<br /><b>称霸海岸。</b></p>
       <div class="title-actions">
         <button class="btn btn--coral btn--xl" type="button" data-cb="start-shift">
           ${icon('i-play', 'i btn__icon')}
-          <span class="btn__stack"><b>START A SHIFT</b><small>THE FULL VICE · HEAT ON</small></span>
+          <span class="btn__stack"><b>开始一单</b><small>全副罪恶 · 通缉开启</small></span>
         </button>
         <button class="btn btn--aqua btn--xl" type="button" data-cb="start-cruise">
           ${icon('i-sun', 'i btn__icon')}
-          <span class="btn__stack"><b>CRUISE</b><small>NO HEAT · NO RUSH</small></span>
+          <span class="btn__stack"><b>自由巡航</b><small>不招警察 · 不赶时间</small></span>
         </button>
         <button class="btn btn--ghost btn--sm" type="button" data-cb="open-help">
-          ${icon('i-dpad', 'i btn__icon')}HOW TO PLAY
+          ${icon('i-dpad', 'i btn__icon')}怎么玩
         </button>
       </div>
       <div class="best-ticket">
-        <span class="best-ticket__eyebrow">YOUR RECORD</span>
-        <span class="best-ticket__row"><span>BEST BANKED</span><b data-best="banked">$0</b></span>
-        <span class="best-ticket__row"><span>BEST COMBO</span><b data-best="combo">&times;1</b></span>
-        <span class="best-ticket__row"><span>RUNS</span><b data-best="runs">0</b></span>
-        <span class="best-ticket__row"><span>FEATHERS</span><b data-best="feathers">0</b></span>
+        <span class="best-ticket__eyebrow">你的纪录</span>
+        <span class="best-ticket__row"><span>最高存款</span><b data-best="banked">$0</b></span>
+        <span class="best-ticket__row"><span>最高连击</span><b data-best="combo">&times;1</b></span>
+        <span class="best-ticket__row"><span>场次</span><b data-best="runs">0</b></span>
+        <span class="best-ticket__row"><span>金羽</span><b data-best="feathers">0</b></span>
       </div>
     </div>
 
     <footer class="title-foot">
-      <span>CORAL COAST // PIER 9</span>
-      <span class="title-foot__mid">A SUN-SOAKED CRIME RIDE</span>
-      <span>&copy; 1986 SANTA PELICANO DEPT. OF VICE</span>
+      <span>珊瑚海岸 // 9 号栈桥</span>
+      <span class="title-foot__mid">一场阳光下的犯罪兜风</span>
+      <span>&copy; 1986 圣鹈鹕城 罪恶管理局</span>
     </footer>
   </section>
 
-  <!-- ========================================================== PAUSE -->
-  <section class="screen screen--overlay screen--pause" data-screen-el="paused" aria-label="Paused">
+  <!-- ========================================================== 暂停 -->
+  <section class="screen screen--overlay screen--pause" data-screen-el="paused" aria-label="暂停">
     <div class="scrim" aria-hidden="true"></div>
     <div class="scrim-rays" aria-hidden="true"></div>
     <div class="pause-card">
       <span class="tape tape--tl" aria-hidden="true"></span>
       <span class="tape tape--br" aria-hidden="true"></span>
       <div class="pause-card__top">
-        <span class="tag tag--navy">SHIFT ON HOLD</span>
-        <span class="pause-card__run">MODE <b data-pause="mode">SHIFT</b></span>
+        <span class="tag tag--navy">本单暂停</span>
+        <span class="pause-card__run">模式 <b data-pause="mode">一单</b></span>
       </div>
       <div class="pause-card__head">
-        <h2 class="display display--pause" data-pause-title>PAUSED</h2>
+        <h2 class="display display--pause" data-pause-title>暂停</h2>
         <span class="pause-card__sun" aria-hidden="true">${icon('i-sun')}</span>
       </div>
       <div class="runstats">
-        <div class="runstats__cell"><span>HAUL ON YOU</span><b data-pause="haul">$0</b></div>
-        <div class="runstats__cell"><span>BANKED</span><b data-pause="banked">$0</b></div>
-        <div class="runstats__cell"><span>COMBO</span><b data-pause="combo">&times;1</b></div>
-        <div class="runstats__cell"><span>RUN TIME</span><b data-pause="time">0:00</b></div>
-        <div class="runstats__cell"><span>FEATHERS</span><b data-pause="feathers">0/12</b></div>
-        <div class="runstats__cell"><span>THEFTS</span><b data-pause="thefts">0</b></div>
+        <div class="runstats__cell"><span>随身赃款</span><b data-pause="haul">$0</b></div>
+        <div class="runstats__cell"><span>已存</span><b data-pause="banked">$0</b></div>
+        <div class="runstats__cell"><span>连击</span><b data-pause="combo">&times;1</b></div>
+        <div class="runstats__cell"><span>本单时长</span><b data-pause="time">0:00</b></div>
+        <div class="runstats__cell"><span>金羽</span><b data-pause="feathers">0/12</b></div>
+        <div class="runstats__cell"><span>偷车</span><b data-pause="thefts">0</b></div>
       </div>
       <div class="pause-card__actions">
         <button class="btn btn--coral btn--wide" type="button" data-cb="resume">
-          ${icon('i-play', 'i btn__icon')}RESUME
+          ${icon('i-play', 'i btn__icon')}继续骑
         </button>
         <div class="btn-row">
           <button class="btn btn--paper" type="button" data-cb="restart">
-            ${icon('i-restart', 'i btn__icon')}RESTART SHIFT
+            ${icon('i-restart', 'i btn__icon')}重开一单
           </button>
           <button class="btn btn--paper" type="button" data-cb="open-help">
-            ${icon('i-dpad', 'i btn__icon')}CONTROLS
+            ${icon('i-dpad', 'i btn__icon')}操作
           </button>
         </div>
         <div class="btn-row">
           <button class="btn btn--paper" type="button" data-cb="open-settings">
-            ${icon('i-sliders', 'i btn__icon')}SETTINGS
+            ${icon('i-sliders', 'i btn__icon')}设置
           </button>
           <button class="btn btn--ghost btn--danger" type="button" data-cb="quit">
-            ${icon('i-exit', 'i btn__icon')}QUIT TO TITLE
+            ${icon('i-exit', 'i btn__icon')}回主菜单
           </button>
         </div>
       </div>
       <div class="keyhint">
-        <kbd>ESC</kbd> RESUME <span>·</span> <kbd>↑</kbd><kbd>↓</kbd> MOVE <span>·</span> <kbd>ENTER</kbd> SELECT
+        <kbd>ESC</kbd> 继续骑 <span>·</span> <kbd>↑</kbd><kbd>↓</kbd> 切换 <span>·</span> <kbd>ENTER</kbd> 确认
       </div>
     </div>
   </section>
 
-  <!-- ========================================================= BUSTED -->
-  <section class="screen screen--busted" data-screen-el="busted" aria-label="Busted">
+  <!-- ========================================================= 被抓了 -->
+  <section class="screen screen--busted" data-screen-el="busted" aria-label="被抓了">
     <div class="busted-bg" aria-hidden="true">
       <div class="busted-stripes"></div>
       <div class="busted-halftone"></div>
@@ -496,34 +497,34 @@ function buildTemplate() {
       <span class="tape tape--tl" aria-hidden="true"></span>
       <span class="tape tape--br" aria-hidden="true"></span>
       <div class="mug-card__shot">
-        <span class="mug-card__pd">SANTA PELICANO P.D. · CASE #0867</span>
-        <svg class="mug-svg" viewBox="0 0 240 300" role="img" aria-label="Pelican mugshot">
+        <span class="mug-card__pd">圣鹈鹕警察局 · 案件 #0867</span>
+        <svg class="mug-svg" viewBox="0 0 240 300" role="img" aria-label="鹈鹕嫌犯照">
           <use href="#pv-mugshot"></use>
         </svg>
-        <span class="mug-card__stamp">BOOKED</span>
+        <span class="mug-card__stamp">已立案</span>
       </div>
       <div class="mug-card__body">
         <div class="mug-card__head">
-          <span class="tag tag--coral">PELICAN PATROL REPORT</span>
-          <h2 class="display display--busted" data-bust-title>BUSTED</h2>
+          <span class="tag tag--coral">鹈鹕巡逻报告</span>
+          <h2 class="display display--busted" data-bust-title>被抓了</h2>
         </div>
         <div class="charge">
-          <span class="charge__k">CHARGE</span>
-          <p class="charge__v" data-bust="charge">GRAND THEFT BICYCLE</p>
-          <p class="charge__line" data-bust="line">&ldquo;Riding suspiciously well.&rdquo;</p>
+          <span class="charge__k">罪名</span>
+          <p class="charge__v" data-bust="charge">重大自行车盗窃</p>
+          <p class="charge__line" data-bust="line">&ldquo;骑得可疑地熟练。&rdquo;</p>
         </div>
         <div class="bust-stats">
-          <div class="bust-stats__cell"><span>BIKE</span><b data-bust="bike">BOMBER</b></div>
-          <div class="bust-stats__cell"><span>BANKED</span><b data-bust="banked">$0</b></div>
-          <div class="bust-stats__cell"><span>HAUL LOST</span><b data-bust="haul">$0</b></div>
-          <div class="bust-stats__cell"><span>SURVIVED</span><b data-bust="time">0:00</b></div>
+          <div class="bust-stats__cell"><span>座驾</span><b data-bust="bike">海滨轰炸机</b></div>
+          <div class="bust-stats__cell"><span>已存</span><b data-bust="banked">$0</b></div>
+          <div class="bust-stats__cell"><span>损失赃款</span><b data-bust="haul">$0</b></div>
+          <div class="bust-stats__cell"><span>撑了</span><b data-bust="time">0:00</b></div>
         </div>
         <div class="mug-card__actions">
           <button class="btn btn--coral" type="button" data-cb="restart">
-            ${icon('i-restart', 'i btn__icon')}RIDE AGAIN
+            ${icon('i-restart', 'i btn__icon')}再骑一单
           </button>
           <button class="btn btn--ghost" type="button" data-cb="quit">
-            ${icon('i-exit', 'i btn__icon')}QUIT TO TITLE
+            ${icon('i-exit', 'i btn__icon')}回主菜单
           </button>
         </div>
       </div>
@@ -531,166 +532,166 @@ function buildTemplate() {
   </section>
 
   <!-- ========================================================== HELP -->
-  <section class="screen screen--overlay screen--help" data-screen-el="help" aria-label="Controls">
+  <section class="screen screen--overlay screen--help" data-screen-el="help" aria-label="操作">
     <div class="scrim" aria-hidden="true"></div>
     <div class="sheet sheet--help">
       <header class="sheet__head">
         <div>
-          <span class="tag tag--navy">FIELD MANUAL</span>
-          <h2 class="display display--sheet">THE CONTROLS</h2>
+          <span class="tag tag--navy">实战手册</span>
+          <h2 class="display display--sheet">操作指南</h2>
         </div>
-        <button class="iconbtn iconbtn--paper" type="button" data-cb="back" aria-label="Back">
+        <button class="iconbtn iconbtn--paper" type="button" data-cb="back" aria-label="返回">
           ${icon('i-back')}
         </button>
       </header>
       <div class="help-grid">
         <section class="help-col">
-          <h3>ON THE BIKE</h3>
+          <h3>骑车</h3>
           <ul class="keylist">
-            <li><span class="keys"><kbd>W</kbd><kbd>↑</kbd></span><span class="keylist__label">THROTTLE</span></li>
-            <li><span class="keys"><kbd>S</kbd><kbd>↓</kbd></span><span class="keylist__label">BRAKE / REVERSE</span></li>
-            <li><span class="keys"><kbd>A</kbd><kbd>←</kbd></span><span class="keylist__label">STEER LEFT</span></li>
-            <li><span class="keys"><kbd>D</kbd><kbd>→</kbd></span><span class="keylist__label">STEER RIGHT</span></li>
-            <li><span class="keys"><kbd>SHIFT</kbd></span><span class="keylist__label">BOOST</span></li>
-            <li><span class="keys"><kbd>SPACE</kbd></span><span class="keylist__label">KICK</span></li>
-            <li><span class="keys"><kbd>E</kbd></span><span class="keylist__label">GRAB</span></li>
-            <li><span class="keys"><kbd>Q</kbd></span><span class="keylist__label">SWAP BIKE</span></li>
-            <li><span class="keys"><kbd>C</kbd></span><span class="keylist__label">CAMERA</span></li>
-            <li><span class="keys"><kbd>H</kbd></span><span class="keylist__label">BELL</span></li>
-            <li><span class="keys"><kbd>R</kbd></span><span class="keylist__label">RESET</span></li>
-            <li><span class="keys"><kbd>P</kbd><kbd>ESC</kbd></span><span class="keylist__label">PAUSE</span></li>
+            <li><span class="keys"><kbd>W</kbd><kbd>↑</kbd></span><span class="keylist__label">油门</span></li>
+            <li><span class="keys"><kbd>S</kbd><kbd>↓</kbd></span><span class="keylist__label">刹车 / 倒车</span></li>
+            <li><span class="keys"><kbd>A</kbd><kbd>←</kbd></span><span class="keylist__label">左转</span></li>
+            <li><span class="keys"><kbd>D</kbd><kbd>→</kbd></span><span class="keylist__label">右转</span></li>
+            <li><span class="keys"><kbd>SHIFT</kbd></span><span class="keylist__label">涡轮</span></li>
+            <li><span class="keys"><kbd>SPACE</kbd></span><span class="keylist__label">踹</span></li>
+            <li><span class="keys"><kbd>E</kbd></span><span class="keylist__label">抢车</span></li>
+            <li><span class="keys"><kbd>Q</kbd></span><span class="keylist__label">换车</span></li>
+            <li><span class="keys"><kbd>C</kbd></span><span class="keylist__label">视角</span></li>
+            <li><span class="keys"><kbd>H</kbd></span><span class="keylist__label">按铃</span></li>
+            <li><span class="keys"><kbd>R</kbd></span><span class="keylist__label">复位</span></li>
+            <li><span class="keys"><kbd>P</kbd><kbd>ESC</kbd></span><span class="keylist__label">暂停</span></li>
           </ul>
         </section>
         <div class="help-col help-col--right">
           <section>
-            <h3>MOUSE</h3>
+            <h3>鼠标</h3>
             <ul class="keylist">
-              <li><span class="keys"><kbd>LMB</kbd></span><span class="keylist__label">GRAB</span></li>
-              <li><span class="keys"><kbd>RMB</kbd></span><span class="keylist__label">KICK</span></li>
-              <li><span class="keys"><kbd>WHEEL</kbd></span><span class="keylist__label">SWAP BIKE</span></li>
+              <li><span class="keys"><kbd>LMB</kbd></span><span class="keylist__label">抢车</span></li>
+              <li><span class="keys"><kbd>RMB</kbd></span><span class="keylist__label">踹</span></li>
+              <li><span class="keys"><kbd>滚轮</kbd></span><span class="keylist__label">换车</span></li>
             </ul>
           </section>
           <section>
-            <h3>TOUCH</h3>
+            <h3>触屏</h3>
             <ul class="keylist">
-              <li><span class="keys"><kbd>STICK</kbd></span><span class="keylist__label">STEER · THROTTLE</span></li>
-              <li><span class="keys"><kbd>PULL ↓</kbd></span><span class="keylist__label">BRAKE</span></li>
-              <li><span class="keys"><kbd>PAD</kbd></span><span class="keylist__label">KICK · GRAB · BOOST</span></li>
-              <li><span class="keys"><kbd>SWAP / BANK</kbd></span><span class="keylist__label">QUICK ACTIONS</span></li>
+              <li><span class="keys"><kbd>摇杆</kbd></span><span class="keylist__label">转向 · 油门</span></li>
+              <li><span class="keys"><kbd>下拉</kbd></span><span class="keylist__label">刹车</span></li>
+              <li><span class="keys"><kbd>按钮</kbd></span><span class="keylist__label">踹 · 抢 · 涡轮</span></li>
+              <li><span class="keys"><kbd>换车 / 存钱</kbd></span><span class="keylist__label">快捷操作</span></li>
             </ul>
           </section>
         </div>
       </div>
       <div class="help-notes">
-        <span class="help-note">KICK A RIDER &rarr; FREE BIKE</span>
-        <span class="help-note">BANK AT THE PERCH BEFORE THE PATROL GETS YOU</span>
-        <span class="help-note">STEERING FOLLOWS THE BIKE, NOT THE CAMERA</span>
+        <span class="help-note">踹飞骑手 &rarr; 白捡一辆车</span>
+        <span class="help-note">被巡警逮住之前，去栖木把赃款存了</span>
+        <span class="help-note">转向跟着车头走，不跟镜头</span>
       </div>
       <footer class="sheet__foot">
-        <span class="sheet__fine">The coast does not care how good you look. But it notices.</span>
+        <span class="sheet__fine">海岸不在乎你帅不帅，但它都记着。</span>
         <button class="btn btn--coral btn--sm" type="button" data-cb="back">
-          ${icon('i-back', 'i btn__icon')}BACK
+          ${icon('i-back', 'i btn__icon')}返回
         </button>
       </footer>
     </div>
   </section>
 
-  <!-- ====================================================== SETTINGS -->
-  <section class="screen screen--overlay screen--settings" data-screen-el="settings" aria-label="Settings">
+  <!-- ====================================================== 设置 -->
+  <section class="screen screen--overlay screen--settings" data-screen-el="settings" aria-label="设置">
     <div class="scrim" aria-hidden="true"></div>
     <div class="sheet sheet--settings">
       <header class="sheet__head">
         <div>
-          <span class="tag tag--navy">THE MIX</span>
-          <h2 class="display display--sheet">SETTINGS</h2>
+          <span class="tag tag--navy">调音台</span>
+          <h2 class="display display--sheet">设置</h2>
         </div>
-        <button class="iconbtn iconbtn--paper" type="button" data-cb="back" aria-label="Back">
+        <button class="iconbtn iconbtn--paper" type="button" data-cb="back" aria-label="返回">
           ${icon('i-back')}
         </button>
       </header>
       <div class="sheet__body">
         <section class="set-group">
-          <h3>SOUND</h3>
+          <h3>声音</h3>
           <label class="set-slider">
-            <span class="set-slider__label">MUSIC</span>
-            <input type="range" min="0" max="100" step="1" value="70" data-setting="music" aria-label="Music volume" />
+            <span class="set-slider__label">音乐</span>
+            <input type="range" min="0" max="100" step="1" value="70" data-setting="music" aria-label="音乐音量" />
             <output class="set-slider__out" data-out="music">70%</output>
           </label>
           <label class="set-slider">
-            <span class="set-slider__label">SFX</span>
-            <input type="range" min="0" max="100" step="1" value="80" data-setting="sfx" aria-label="Sound effects volume" />
+            <span class="set-slider__label">音效</span>
+            <input type="range" min="0" max="100" step="1" value="80" data-setting="sfx" aria-label="音效音量" />
             <output class="set-slider__out" data-out="sfx">80%</output>
           </label>
         </section>
         <section class="set-group">
-          <h3>PICTURE</h3>
+          <h3>画面</h3>
           <div class="set-seg">
-            <span class="set-row__label">QUALITY</span>
-            <div class="seg" role="radiogroup" aria-label="Quality">
-              <button class="seg__btn" type="button" role="radio" data-quality="auto" aria-checked="true">AUTO</button>
-              <button class="seg__btn" type="button" role="radio" data-quality="high" aria-checked="false">HIGH</button>
-              <button class="seg__btn" type="button" role="radio" data-quality="low" aria-checked="false">LOW</button>
+            <span class="set-row__label">画质</span>
+            <div class="seg" role="radiogroup" aria-label="画质">
+              <button class="seg__btn" type="button" role="radio" data-quality="auto" aria-checked="true">自动</button>
+              <button class="seg__btn" type="button" role="radio" data-quality="high" aria-checked="false">高</button>
+              <button class="seg__btn" type="button" role="radio" data-quality="low" aria-checked="false">低</button>
             </div>
           </div>
           <div class="set-toggle">
-            <span class="set-toggle__label">CAMERA SHAKE</span>
+            <span class="set-toggle__label">镜头晃动</span>
             <button class="switch" type="button" role="switch" data-toggle="shake" aria-checked="true">
-              <i aria-hidden="true"></i><span data-toggle-label>ON</span>
+              <i aria-hidden="true"></i><span data-toggle-label>开</span>
             </button>
           </div>
           <div class="set-toggle">
-            <span class="set-toggle__label">REDUCE MOTION</span>
+            <span class="set-toggle__label">减少动态</span>
             <button class="switch" type="button" role="switch" data-toggle="reduceMotion" aria-checked="false">
-              <i aria-hidden="true"></i><span data-toggle-label>OFF</span>
+              <i aria-hidden="true"></i><span data-toggle-label>关</span>
             </button>
           </div>
         </section>
         <section class="set-group">
-          <h3>HANDS</h3>
+          <h3>操作</h3>
           <div class="set-toggle">
-            <span class="set-toggle__label">TOUCH CONTROLS<small>SHOW ON ANY SCREEN</small></span>
+            <span class="set-toggle__label">触屏按键<small>任何设备都显示</small></span>
             <button class="switch" type="button" role="switch" data-toggle="touchControls" aria-checked="false">
-              <i aria-hidden="true"></i><span data-toggle-label>OFF</span>
+              <i aria-hidden="true"></i><span data-toggle-label>关</span>
             </button>
           </div>
-          <p class="set-note">Settings apply live. The coast remembers nothing.</p>
+          <p class="set-note">设置立即生效。海岸什么都不会记得。</p>
         </section>
       </div>
       <footer class="sheet__foot">
-        <span class="sheet__fine">1986 SANTA PELICANO DEPT. OF VICE</span>
+        <span class="sheet__fine">1986 圣鹈鹕城 罪恶管理局</span>
         <button class="btn btn--coral btn--sm" type="button" data-cb="back">
-          ${icon('i-check', 'i btn__icon')}DONE
+          ${icon('i-check', 'i btn__icon')}完成
         </button>
       </footer>
     </div>
   </section>
 
-  <!-- ========================================================= TOUCH -->
+  <!-- ========================================================= 触屏 -->
   <div class="touch" data-touch aria-hidden="true">
-    <div class="touch__stick" data-stick aria-label="Steering stick">
+    <div class="touch__stick" data-stick aria-label="转向摇杆">
       <span class="touch__ring" aria-hidden="true"></span>
       <span class="touch__cross" aria-hidden="true"></span>
       <span class="touch__nub" data-nub>${icon('i-bike')}</span>
-      <span class="touch__label">STEER · THROTTLE</span>
+      <span class="touch__label">转向 · 油门</span>
     </div>
     <div class="touch__pad">
-      <button class="tbtn tbtn--mini" type="button" data-act="swap" aria-label="Swap bike">
-        ${icon('i-swap', 'i tbtn__icon')}<span class="tbtn__label">SWAP</span>
+      <button class="tbtn tbtn--mini" type="button" data-act="swap" aria-label="换车">
+        ${icon('i-swap', 'i tbtn__icon')}<span class="tbtn__label">换车</span>
       </button>
-      <button class="tbtn tbtn--mini" type="button" data-act="grab" aria-label="Grab">
-        ${icon('i-grab', 'i tbtn__icon')}<span class="tbtn__label">GRAB</span>
+      <button class="tbtn tbtn--mini" type="button" data-act="grab" aria-label="抢车">
+        ${icon('i-grab', 'i tbtn__icon')}<span class="tbtn__label">抢车</span>
       </button>
-      <button class="tbtn tbtn--boost" type="button" data-act="boost" aria-label="Hold to boost">
-        ${icon('i-bolt', 'i tbtn__icon')}<span class="tbtn__label">BOOST</span>
+      <button class="tbtn tbtn--boost" type="button" data-act="boost" aria-label="按住加速">
+        ${icon('i-bolt', 'i tbtn__icon')}<span class="tbtn__label">涡轮</span>
       </button>
-      <button class="tbtn tbtn--mini" type="button" data-act="bank" aria-label="Bank the haul">
-        ${icon('i-coin', 'i tbtn__icon')}<span class="tbtn__label">BANK</span>
+      <button class="tbtn tbtn--mini" type="button" data-act="bank" aria-label="存赃款">
+        ${icon('i-coin', 'i tbtn__icon')}<span class="tbtn__label">存钱</span>
       </button>
-      <button class="tbtn tbtn--brake" type="button" data-act="brake" aria-label="Hold to brake">
-        ${icon('i-brake', 'i tbtn__icon')}<span class="tbtn__label">BRAKE</span>
+      <button class="tbtn tbtn--brake" type="button" data-act="brake" aria-label="按住刹车">
+        ${icon('i-brake', 'i tbtn__icon')}<span class="tbtn__label">刹车</span>
       </button>
-      <button class="tbtn tbtn--kick" type="button" data-act="kick" aria-label="Kick">
-        ${icon('i-kick', 'i tbtn__icon')}<span class="tbtn__label">KICK</span>
+      <button class="tbtn tbtn--kick" type="button" data-act="kick" aria-label="踹人">
+        ${icon('i-kick', 'i tbtn__icon')}<span class="tbtn__label">踹</span>
       </button>
     </div>
   </div>
@@ -967,7 +968,7 @@ export function createUI(callbacks = {}) {
       if (el) el.textContent = text;
     };
     const pick = (key) => (d[key] != null ? d[key] : m[key]);
-    one('mode', d.mode === 'cruise' ? 'CRUISE' : 'SHIFT');
+    one('mode', d.mode === 'cruise' ? '自由巡航' : '一单');
     one('haul', fmtMoney(pick('haul')));
     one('banked', fmtMoney(pick('banked')));
     one('combo', '\u00d7' + Math.max(1, Math.round(num(pick('combo'), 1))));
@@ -1031,7 +1032,7 @@ export function createUI(callbacks = {}) {
       btn.setAttribute('aria-checked', String(on));
       btn.classList.toggle('is-on', on);
       const label = btn.querySelector('[data-toggle-label]');
-      if (label) label.textContent = on ? 'ON' : 'OFF';
+      if (label) label.textContent = on ? '开' : '关';
     }
     pv.classList.toggle('reduce-motion', !!settings.reduceMotion);
   }
@@ -1090,7 +1091,7 @@ export function createUI(callbacks = {}) {
       if (refs.heatPanel) refs.heatPanel.dataset.level = String(level);
     }
     if (refs.heatPanel) refs.heatPanel.dataset.wanted = m.wanted ? '1' : '0';
-    setText(refs.heatWord, HEAT_WORDS[level] || 'COOL');
+    setText(refs.heatWord, HEAT_WORDS[level] || '冷静');
     setText(refs.best, fmtMoney(num(m.bestBanked, best.bestBanked)));
 
     // objective
@@ -1110,7 +1111,7 @@ export function createUI(callbacks = {}) {
     if (refs.perch) {
       refs.perch.classList.toggle('is-near', !!m.atSafehouse || (Number.isFinite(sdist) && sdist < 26));
       if (Number.isFinite(sdist)) {
-        setText(refs.safehouseDist, (m.atSafehouse ? 'AT THE PERCH' : 'PERCH ' + Math.round(sdist) + ' M'));
+        setText(refs.safehouseDist, (m.atSafehouse ? 'AT 栖木' : '栖木 ' + Math.round(sdist) + ' M'));
         refs.perch.hidden = false;
       } else {
         refs.perch.hidden = true;

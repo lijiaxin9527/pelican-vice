@@ -352,8 +352,8 @@ export class Traffic {
     v0.place(18, 4.1, 1);
     v0.baseSpeed = 5.6;
     v0.speed = 5.4;
-    v0.name = 'Skeevy Steve';
-    v0.quip = 'I found that bike! In a dumpster! A very expensive dumpster!';
+    v0.name = '邋遢史蒂夫';
+    v0.quip = '那车是我捡的！在垃圾箱里捡的！一个非常贵的垃圾箱！';
     this.victims.push(v0);
 
     // nearby visible traffic so the first seconds feel alive
@@ -462,7 +462,7 @@ export class Traffic {
         game.heat = Math.min(5, (game.heat || 0) + 0.35);
         player.speed *= 0.82;
         game.cameraRig?.addTrauma(0.55);
-        game.ui?.banner({ title: 'SHOULDER CHECK!', sub: 'THE COAST IS A CONTACT SPORT', tone: 'warn', ms: 1700 });
+        game.ui?.banner({ title: '肩撞！', sub: '这条海岸是接触性运动', tone: 'warn', ms: 1700 });
       } else {
         const push = (1.7 - d) * 0.4;
         v.pos.x += (dx / d) * push;
@@ -493,7 +493,7 @@ export class Traffic {
     const x = player.pos.x - dir * (30 + Math.random() * 30);
     const a = new RoadAgent({
       scene: this.scene, env: this.env, particles: this.particles, audio: this.audio,
-      kind: 'cop', template: { style: 'cop', bikeId: 'cop', speed: 20, quip: 'Pull over!' },
+      kind: 'cop', template: { style: 'cop', bikeId: 'cop', speed: 20, quip: '靠边停车！' },
     });
     a.place(Math.max(this.env.road.xMin + 10, Math.min(this.env.road.xMax - 10, x)), dir > 0 ? 4.1 : -4.1, dir);
     a.baseSpeed = 21;

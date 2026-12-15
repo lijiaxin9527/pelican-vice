@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 
 const MODES = [
-  { name: 'Chase', dist: 7.4, height: 3.2, look: 5.2, side: 0.1, fov: 62, rate: 7.5 },
-  { name: 'Close', dist: 4.7, height: 2.15, look: 4.2, side: 0.05, fov: 68, rate: 10 },
-  { name: 'Wide', dist: 11.5, height: 5.2, look: 8.5, side: 0.2, fov: 58, rate: 4.6 },
+  { name: '跟随', dist: 7.4, height: 3.2, look: 5.2, side: 0.1, fov: 62, rate: 7.5 },
+  { name: '近景', dist: 4.7, height: 2.15, look: 4.2, side: 0.05, fov: 68, rate: 10 },
+  { name: '远景', dist: 11.5, height: 5.2, look: 8.5, side: 0.2, fov: 58, rate: 4.6 },
 ];
 
 const _a = new THREE.Vector3();
